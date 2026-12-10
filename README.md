@@ -4,247 +4,375 @@
 
 [English](README_EN.md)
 
-基于 Java 17、Spring Boot 与 Spring AI 构建的企业知识检索和 ERP 业务问答应用。系统结合检索增强生成（RAG）、结构化业务查询、模型工具调用与 SSE 流式响应，为企业文档问答和业务数据查询提供统一入口。
+基于 Java 17、Spring Boot 和 Spring AI 构建的企业智能问答平台，面向企业文档检索、销售分析、库存查询、订单查询及经营决策辅助场景。
 
-本项目基于 [ly1836/spring-ai-rag-demo](https://github.com/ly1836/spring-ai-rag-demo) 二次开发，在已有应用基础上重点改进了 SSE 流式响应处理、模型与工具调用测试，以及问答质量诊断和检索评测。改动范围和发布快照见[来源与修改记录](docs/publication-sync.md)。
+结合 RAG、Function Calling、MCP 和 SSE 流式响应，实现企业非结构化知识与结构化业务数据的统一问答，并通过角色权限控制、MySQL 查询优化和 Redis 缓存提高系统的可靠性与业务查询效率。
 
-## 项目简介
+`Java 17` `Spring Boot` `Spring AI` `RAG` `Function Calling` `MCP` `SSE` `MySQL` `Redis` `PgVector` `Docker`
 
-企业业务问答主要涉及两类数据：制度文档、产品资料等非结构化知识，以及 ERP 系统中的订单、库存等结构化业务数据。前者适合通过 RAG 检索相关证据，后者需要通过受控业务工具获取实际数据。
+## 1. 项目展示
+<img width="2457" height="1212" alt="image" src="https://github.com/user-attachments/assets/9eb09ccf-a38b-4a12-a3a6-111b4ee7c3d2" />
 
-项目使用 Spring AI 组织模型交互，提供知识检索、ERP 工具调用及两者并用的问答模式，支持普通响应与 SSE 流式响应。
+<img width="2512" height="1241" alt="image" src="https://github.com/user-attachments/assets/e1e3e095-d22e-4c4c-b419-531c119ed622" />
 
-## 核心功能
 
-### 1. 企业文档检索与问答
+前端基于 [RAGFlow](https://github.com/infiniflow/ragflow) 开源组件进行二次开发，提供企业问答、知识库文档、零售业务数据、MCP 工具、角色权限及历史评测等功能。
 
-- 支持文档解析、文本切分、Embedding 向量化和相似度检索。
-- 使用本地 ONNX Embedding 模型生成向量，通过 PostgreSQL / PgVector 检索相关文档片段。
-- 结合知识库、用户和文档版本等上下文筛选检索结果。
-- 根据检索证据组织回答与引用信息。
+## 2. 核心功能
 
-### 2. ERP 结构化数据查询
+| 功能 | 实现说明 |
+|---|---|
+| RAG 知识库问答 | 文档解析、文本切分、Embedding 向量化、混合检索及证据引用 |
+| Function Calling | 模型自主选择业务工具并生成结构化调用参数 |
+| ERP 业务查询 | 支持销售、库存、订单及销售排行等结构化数据查询 |
+| MCP Server | 通过 Streamable HTTP 对外提供标准化业务工具 |
+| 权限控制 | 支持角色权限、知识库权限及仓库级数据访问控制 |
+| SSE 流式输出 | 跨数据块缓存与增量处理，过滤内部标记并保留业务字段 |
+| MySQL 性能优化 | 基于索引与游标分页优化百万级数据深分页查询 |
+| Redis 缓存 | 采用 Cache Aside 模式优化高频销售排行查询 |
+| 模型网关 | 可选 Python / FastAPI 网关，支持模型请求转发及异常处理 |
+| 实验评测 | 支持检索效果、数据库查询性能、缓存性能及工具调用验证 |
 
-- 通过 Spring AI 工具调用访问 ERP 业务数据。
-- 支持多类业务工具、动态工具调用及受控的只读 SQL 查询。
-- 将工具执行结果交给模型整理，用自然语言回答结构化业务问题。
-- 支持结合业务结果生成图表。
+## 3. 应用场景
 
-### 3. 统一对话与流式响应
+### 3.1 企业知识库问答
 
-系统提供三种问题处理模式：
+用户可以通过自然语言查询企业制度、业务规范、产品资料和操作流程，系统通过 RAG 检索相关文档并生成带有引用依据的回答。
+
+示例：
+
+- 发现库存低于补货阈值时，仓库应该如何处理？
+- 企业销售金额采用什么统计口径？
+- 商品采购及库存管理有哪些业务规范？
+
+### 3.2 ERP 智能业务查询
+
+通过 Function Calling 调用后端业务工具，获取数据库中的实际业务结果，而不是由模型直接编造数据。
+
+示例：
+
+- 查询2011年10月份的销售情况。
+- 查询指定月份销量排名前10的商品。
+- 查询指定仓库的商品库存。
+- 根据订单编号查询订单明细。
+
+### 3.3 跨系统 Agent 工具服务
+
+通过 MCP Server 对外提供标准化业务查询工具，使外部 Python Agent 或其他兼容客户端能够发现并调用企业业务能力。
+
+关联项目：[ResearchPilot 多技能、多智能体自主调研与分析平台](https://github.com/qianmu233/research-pilot)
+
+ResearchPilot 可以通过 MCP 获取 ERP 销售及库存数据，并结合多智能体工作流生成经营分析报告。
+
+## 4. 系统架构
+
+```mermaid
+flowchart TD
+    U["用户"] --> UI["RAGFlow-based Frontend"]
+    UI --> AUTH["身份认证与权限校验"]
+    AUTH --> API["Spring Boot API"]
+    API --> MODE{"问答模式"}
+
+    MODE -->|knowledge| RAG["知识库检索"]
+    MODE -->|data| LLM["Spring AI 工具调用"]
+    MODE -->|auto| RAG
+    MODE -->|auto| LLM
+
+    subgraph KB["知识库与检索"]
+        DOC["企业文档"] --> CHUNK["文档解析与切片"]
+        CHUNK --> EMB["Embedding"]
+        EMB --> PG[("PostgreSQL / PgVector")]
+        RAG --> HY["向量检索 / 关键词检索"]
+        HY --> PG
+        HY --> RR["RRF 融合与重排序"]
+        RR --> EV["文档证据"]
+    end
+
+    subgraph ERP["ERP 业务服务"]
+        LLM --> TOOL["Function Calling"]
+        TOOL --> PERM["业务权限校验"]
+        PERM --> SVC["Java Business Service"]
+        SVC --> CACHE[("Redis")]
+        SVC --> MYSQL[("MySQL")]
+        CACHE -.->|未命中或不可用| MYSQL
+    end
+
+    EXT["ResearchPilot / External Agent"] --> MCP["MCP Server"]
+    MCP --> PERM
+
+    EV --> GEN["Spring AI 回答组织"]
+    SVC --> GEN
+    GEN --> SSE["SSE 增量处理"]
+    SSE --> UI
+```
+
+系统将企业文档检索、结构化业务查询、权限控制及模型交互进行分层设计。
+
+Function Calling 和 MCP 复用已有 Java 业务服务及授权逻辑，避免针对不同 Agent 重复实现业务查询功能。
+
+## 5. 核心技术实现
+
+### 5.1 RAG 混合检索与证据引用
+
+文档在入库阶段完成解析、切片及 Embedding 向量化，通过 PostgreSQL / PgVector 保存和检索文档向量。
+
+在线问答结合关键词检索与向量检索，使用 RRF 进行结果融合，并通过词项覆盖重排序提高相关证据的检索效果。
+
+在知识库访问及检索阶段进行权限校验，避免未授权文档进入模型上下文。
+
+最终回答保留文档来源及相关引用信息。
+
+### 5.2 Function Calling 与业务查询
+
+通过 Spring AI 将销售、库存、订单等后端业务能力封装为模型可调用的工具。
+
+模型根据用户问题选择工具并生成参数，由应用程序完成参数校验、权限检查、业务执行及结果回传。
+
+系统支持三种问答模式：
 
 | 模式 | 主要用途 |
 |---|---|
 | `knowledge` | 企业文档与知识库问答 |
 | `data` | ERP 结构化业务数据查询 |
-| `auto` | 使用受管知识库检索，同时启用 ERP 工具 |
+| `auto` | 结合知识库检索与业务工具调用 |
 
-同时支持会话管理、普通回答、SSE 流式响应及工具执行结果处理。
+业务查询基于受控工具和后端服务执行，模型不直接获得任意数据库访问权限。
 
-### 4. 可选 Python 模型网关
+### 5.3 MCP Server
 
-项目提供基于 Python、FastAPI 的可选模型网关，用于集中处理 OpenAI-compatible 模型请求，包括请求转发、超时控制、错误映射和流式响应完整性检查。网关可与 Java 主应用配合部署。
+基于 Spring AI MCP 集成组件实现 Streamable HTTP 服务，对外提供四类只读业务工具。
 
-## 二次开发与关键改进
+| 工具名称 | 功能 |
+|---|---|
+| `query_sales` | 查询销售统计数据 |
+| `query_inventory` | 查询商品及仓库库存 |
+| `query_sales_rank` | 查询商品销售排行 |
+| `query_orders` | 查询订单及相关明细 |
 
-在原有 Spring AI 应用基础上，围绕流式输出稳定性、工具调用链路测试和 RAG 效果评估开展以下改造。
+MCP 客户端可以动态发现工具名称、功能描述及参数定义，并通过标准化协议发起调用。
 
-### 1. SSE 流式响应处理
+服务端复用原有 Java Service、MySQL、Redis 和业务授权机制，确保外部 Agent 的工具调用仍受实际权限约束。
 
-针对模型内部标记重复输出和 ERP 业务字段误删问题，改造跨数据块缓存与增量处理逻辑。
+### 5.4 角色权限与数据访问控制
 
-- 缓存跨 SSE 数据块出现的不完整标记，按增量内容进行处理。
-- 过滤模型内部标记及工具执行提示，减少无关信息进入最终响应。
-- 保留 ERP 业务字段，避免响应清理破坏正常的结构化业务结果。
-- 补充流式输出测试，检查分块内容、结束事件及响应完整性。
+系统提供管理员、普通员工、财务及仓储四类本地演示角色。
 
-### 2. 模型响应与工具调用测试
+| 角色 | 账号 | 主要访问范围 |
+|---|---|---|
+| 管理员 | `admin` | 企业知识库及完整授权业务查询 |
+| 普通员工 | `employee` | 商品及授权知识库问答 |
+| 财务 | `finance` | 销售、订单、销售排行及授权知识库 |
+| 仓储 | `warehouse` | 授权仓库的库存、采购及相关知识库 |
 
-围绕同步与流式模型调用链路，补充协议及集成测试。
+权限校验在服务端执行，而不是仅依靠前端隐藏按钮或模型 Prompt 限制。
 
-- 测试工具调用参数跨数据块拼接与工具执行结果回传。
-- 检查 Token 用量信息、SSE 结束事件及模型响应结构。
-- 覆盖工具调用、流式响应和模型接口异常等场景。
+例如，仓储角色只能查询其授权仓库。访问未授权仓库时，系统拒绝请求。
 
-### 3. 问答质量诊断与检索评测
+Function Calling 和 MCP 工具调用均应遵循相应业务授权规则。
 
-使用固定测试集和离线对照实验，定位问答问题并分析检索参数的影响。
+### 5.5 SSE 流式响应优化
 
-- 记录原始回答、最终回答的 HMAC 值及检索元数据，便于对照分析。
-- 基于 50 道固定测试题开展三轮问答质量评测。
-- 设计 6 组离线检索对照实验，比较相似度阈值、Top-K 和相邻片段策略。
-- 分析检索证据覆盖、无答案问题中的非空检索情况以及上下文长度变化。
+针对模型内部标记跨 SSE 数据块输出，以及响应清理过程中业务字段可能被误删的问题，实现跨块缓存和增量处理机制。
 
-## 技术架构与执行流程
+- 缓存不完整标记并识别跨块边界。
+- 过滤不应出现在最终回答中的内部标记和工具执行提示。
+- 保留正常 ERP 业务字段。
+- 检查工具参数拼接、工具结果回传及 SSE 完成事件。
 
-系统将**文档准备**与**在线问答**分开：文档在入库阶段完成解析、切分和向量化；在线查询时使用问题向量检索已有文档片段，或通过业务工具访问 ERP 数据。
+通过自动化测试验证正常响应、分块输出及异常场景。
 
-```mermaid
-flowchart TD
-    subgraph PREP["知识库准备"]
-        D["企业文档"] --> P["文档解析与切片"]
-        P --> EMB["ONNX Embedding"]
-        EMB --> V[("PostgreSQL / PgVector")]
-    end
+### 5.6 百万级数据查询优化
 
-    U["用户提问"] --> M{"问答模式"}
-    M -->|knowledge| K["知识库检索"]
-    M -->|data| T["ERP 工具调用"]
-    M -->|auto| A["启用知识库检索与工具调用"]
-    A --> K
-    A --> T
+基于 UCI Online Retail II 公开历史零售交易数据，导入去重后的 **1,033,036条真实历史交易明细**。
 
-    K --> QE["问题向量化与相似度检索"]
-    QE --> V
-    V --> S["相关文档证据"]
+针对传统 OFFSET 深分页需要扫描和跳过大量记录的问题，结合索引及游标分页减少不必要的数据扫描。
 
-    T --> Q["受控业务查询 / 只读 SQL"]
-    Q --> B["结构化业务结果"]
+通过 SQL 执行计划和同条件查询实验验证优化效果。
 
-    S --> C["Spring AI 模型交互与回答组织"]
-    B --> C
-    C --> F["响应与工具结果处理"]
-    F --> N["普通响应"]
-    F --> SSE["SSE 流式响应"]
-    F --> CH["业务图表"]
-```
+### 5.7 Redis Cache Aside
 
-### 知识库问答链路
+针对销售排行等高频聚合查询，引入 Redis 缓存。
 
-1. 文档解析、切片并通过 ONNX Embedding 编码，写入 PgVector。
-2. 用户选择 `knowledge` 模式或在 `auto` 模式下进入知识检索流程。
-3. 查询文本被向量化后检索相关文档片段，结合上下文条件筛选证据。
-4. Spring AI 使用检索证据组织回答，并返回相应引用信息。
+读取时，优先查询 Redis；缓存未命中时，查询 MySQL 并回填缓存。
 
-### ERP 业务查询链路
+业务数据更新时，在数据库事务成功提交后删除相关缓存，下一次查询时重新加载。
 
-1. 用户选择 `data` 模式或在 `auto` 模式下进入工具调用流程。
-2. Spring AI 调用相应业务工具，执行受控 ERP 查询或只读 SQL。
-3. 将结构化查询结果交给对话流程整理，并按请求形式返回文字或图表。
+Redis 不可用时回退至 MySQL，保证业务查询的基本可用性。
 
-### SSE 流式响应链路
+该设计用于降低重复聚合查询开销，不提供缓存与数据库之间的绝对强一致性保证。
 
-流式处理对模型返回的数据块进行增量处理，通过跨块缓存识别标记边界，过滤内部提示并保留 ERP 业务字段，最终向客户端输出 SSE 事件。
+## 6. 实验与工程成果
 
-可选 Python Gateway 可作为模型请求的协议适配层，负责请求转发、超时和错误响应处理。
+### 6.1 数据规模
 
-## 技术栈
+| 数据指标 | 实际规模 |
+|---|---:|
+| 原始历史零售交易明细 | 1,067,371条 |
+| 去重后交易明细 | **1,033,036条** |
+
+数据来源：[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+
+销售和订单分析基于公开历史交易数据。库存及部分 ERP 扩展业务采用模拟数据，不代表真实企业生产库存。
+
+### 6.2 MySQL 深分页优化
+
+| 指标 | 优化前 | 优化后 |
+|---|---:|---:|
+| 查询 P95 | 53.35 ms | **8.55 ms** |
+| 扫描行数 | 20,025 | **25** |
+| 查询方式 | OFFSET 分页 | 索引 + 游标分页 |
+
+P95 查询耗时降低约84%，扫描行数减少约99.88%。
+
+主要收益来自减少深分页中的无效数据扫描，而不是减少业务数据规模。
+
+### 6.3 Redis 销售排行缓存优化
+
+在50并发的重复销售排行查询测试中：
+
+| 指标 | 优化效果 |
+|---|---:|
+| 查询吞吐量 | **提升57.1%** |
+| 查询 P95 | **降低45.2%** |
+
+通过 Redis 复用高频查询结果，减少 MySQL 重复执行聚合和排序操作。
+
+该结果适用于对应的重复查询及缓存测试条件，不代表所有 ERP 接口均获得相同幅度的性能提升。
+
+### 6.4 RAG 检索效果评测
+
+在独立的350道检索评测题上，对比向量检索与 RRF 混合检索及词项覆盖重排序。
+
+| 检索策略 | Recall@5 |
+|---|---:|
+| 向量检索基线 | 55.14% |
+| RRF 混合检索 + 词项覆盖重排序 | **73.93%** |
+
+Recall@5 提升18.79个百分点。
+
+该评测使用独立检索基准，不能直接解释为零售业务问答准确率。
+
+### 6.5 工具调用与系统测试
+
+- 最新版本完成434项 Java 自动化回归测试。
+- 验证 Spring AI 模型工具调用及 SSE 流式输出。
+- 验证 MCP 工具发现、调用、结果返回和角色权限拒绝。
+- 验证 Redis 不可用时的业务查询回退。
+- 完成角色登录、知识库问答、业务查询和引用预览的实际浏览器验收。
+
+通过关联项目 ResearchPilot，进一步完成真实 DeepSeek 与 Java ERP 的 MCP 跨系统经营分析评测。
+
+详细的跨系统实验结果见 [ResearchPilot](https://github.com/qianmu233/research-pilot)。
+
+### 6.6 历史问答质量评测
+
+早期版本基于50道固定测试题开展三轮 RAG 问答质量评测：
+
+| 指标 | 第一轮 | 第三轮 |
+|---|---:|---:|
+| 最终空回答数 | 25/50 | 0/50 |
+| 关键事实短语字面命中率 | 36.73% | 53.06% |
+
+该实验用于历史问答质量诊断，与最新独立检索评测采用不同测试集及评价口径。
+
+完整历史测试记录见 [TEST_REPORT.md](TEST_REPORT.md)。
+
+## 7. 技术栈
 
 | 技术 | 用途 |
 |---|---|
-| Java 17、Spring Boot | 后端服务、业务接口与应用配置 |
-| Spring AI | 模型调用、RAG 流程和工具调用 |
-| PostgreSQL、PgVector | 文档向量存储与检索 |
-| MySQL | ERP 业务数据、对话记录与计费 |
-| ONNX Runtime | 本地 Embedding 模型推理 |
-| Python、FastAPI | 可选模型网关 |
-| Docker Compose | 本地依赖与服务部署 |
-| Maven、JUnit Jupiter | Java 项目构建与测试 |
+| Java 17 / Spring Boot | 后端业务服务与接口 |
+| Spring AI / ChatClient | 模型交互、RAG 及工具调用 |
+| Function Calling | 模型自主选择业务工具及参数生成 |
+| MCP | 标准化业务工具服务 |
+| PostgreSQL / PgVector | 文档向量存储及语义检索 |
+| ONNX Runtime / Embedding | 本地文本向量生成 |
+| RRF / Reranking | 混合检索及候选证据排序 |
+| MySQL | ERP 业务数据及应用数据存储 |
+| Redis | 高频销售排行缓存 |
+| SSE | 大模型流式响应 |
+| Python / FastAPI | 可选模型网关 |
+| RAGFlow | 开源前端组件及工作台二次开发 |
+| Docker Compose | 本地依赖服务部署 |
+| Maven / JUnit 5 | 项目构建与自动化测试 |
 
-具体依赖版本以 `pom.xml`、Python 依赖声明和部署配置为准。
-
-## 测试与验证
-
-### 1. 工程与协议测试
-
-| 验证范围 | 测试结果 |
-|---|---:|
-| Maven `verify`（对应发布快照） | 417 项通过 |
-| Python Gateway 合约测试（对应历史测试批次） | 51 项通过 |
-| Python 离线诊断工具测试 | 16 项通过 |
-| Python 依赖一致性检查 | 通过 |
-
-各项计数来自不同测试范围及批次。详细结果见 [测试报告](TEST_REPORT.md)和[发布快照审查](docs/SAFE_SNAPSHOT_AUDIT.md)。
-
-### 2. RAG 问答质量评测
-
-针对 50 道固定测试题进行三轮 knowledge RAG 问答评测，其中包含可回答题与无答案题。
-
-| 指标 | 第一轮 | 第二轮 | 第三轮 |
-|---|---:|---:|---:|
-| 最终空回答数 | 25/50 | 22/50 | 0/50 |
-| 关键事实短语字面命中率 | 36.73% | 39.80% | 53.06% |
-
-三轮评测记录了回答质量变化，检索评测另使用 Recall@K、MRR@K 等指标分析来源检索情况。关键事实短语字面命中率衡量预设事实短语的文本命中情况。
-
-### 3. 离线检索对照实验
-
-围绕固定测试集开展 6 组检索参数对照，重点比较：
-
-- 相似度阈值变化对检索结果及证据覆盖的影响。
-- Top-K 设置对候选文档数量和上下文长度的影响。
-- 相邻片段策略对检索上下文及无答案题非空检索情况的影响。
-
-实验设置、逐轮指标和完整结果见 [TEST_REPORT.md](TEST_REPORT.md) 及 [RAG 质量比较](docs/p2-rag-quality-comparison.md)。
-
-## 快速开始
+## 8. 快速启动
 
 ### 环境要求
 
 - JDK 17
 - Maven
-- Docker Desktop 与 Docker Compose（使用容器部署时）
-- Git LFS（获取仓库中的模型资源）
-- Python 环境（启用 Python Gateway 时）
+- Node.js
+- Docker Desktop / Docker Compose
+- PostgreSQL / PgVector、MySQL、Redis
+- Git LFS（需要获取相应模型资源时）
+- Python 环境（启用可选模型网关时）
+- 已配置的本地或云端大模型服务
 
-### 1. 克隆仓库
+### 8.1 克隆项目
 
 ```bash
 git clone https://github.com/qianmu233/enterprise-rag-erp-assistant.git
 cd enterprise-rag-erp-assistant
-git lfs install
-git lfs pull
 ```
 
-### 2. 配置运行环境
+### 8.2 Windows 一键启动
 
-完整应用需要 PostgreSQL / PgVector、MySQL 和已配置的模型服务。使用 [Compose 配置](docker-compose.yml)中的本地数据库时，先在进程环境提供 `POSTGRES_PASSWORD` 和 `ERP_DB_PASSWORD`，再运行：
+完成必要的环境准备后，使用项目提供的启动脚本：
 
-~~~bash
-docker compose up -d pgvector mysql
-~~~
-
-本机 Java 进程需使用与数据库一致的 `SPRING_DATASOURCE_PGVECTOR_PASSWORD`、`SPRING_DATASOURCE_ERP_PASSWORD`。根据所选模型在进程环境配置相应 API Key。离线协议测试可以使用本地测试桩。[运行示例](docs/p2-demo.md)
-
-### 3. 构建项目
-
-```bash
-mvn verify
+```text
+启动企业知识库ERP.bat
 ```
 
-### 4. 启动应用
+启动脚本负责检查项目依赖、数据库容器状态和服务就绪情况，并启动前后端应用。
 
-数据库就绪后，从当前检出的源码启动 Java 应用：
+默认前端访问地址：
 
-```bash
-mvn spring-boot:run
+```text
+http://127.0.0.1:5172
 ```
 
-默认访问 `http://127.0.0.1:8080`。Compose 中的 `app` 服务默认使用上游镜像，验证当前源码的改动请使用上面的 Maven 命令。
+### 8.3 本地演示账号
 
-## API 示例
+系统支持以下演示账号：
 
-| 接口 | 用途 |
-|---|---|
-| `GET /api/ask` | 返回普通问答结果 |
-| `GET /api/ask/stream` | 返回类型化 SSE 事件和本轮会话 ID |
-| `GET /api/search` | 查询相关片段，供检查知识检索结果 |
+- 管理员：`admin`
+- 普通员工：`employee`
+- 财务：`finance`
+- 仓储：`warehouse`
 
-问答接口接收 `question`、`mode`，知识问答可指定 `knowledgeBaseId`。请求使用 `X-Ent-Code` 与 `X-User-Id` 传递租户和用户上下文，部署时需由可信身份入口提供。完整问答与协议复现见[运行示例](docs/p2-demo.md)。
+密码由本地启动和配置流程生成或设置，具体以本地 `.local/retail.env` 中对应的 `RETAIL_*_PASSWORD` 配置为准。
 
-## 技术文档
+公开仓库不包含实际生效的演示密码、API Key 或其他认证凭据。
+
+### 8.4 MCP 工具服务
+
+启动对应 ERP MCP 服务后，兼容客户端可以通过配置的 Streamable HTTP 地址连接服务。
+
+业务工具发现、调用及访问权限均以实际服务配置为准。
+
+使用跨系统经营分析功能时，可结合 ResearchPilot 进行演示。
+
+
+## 9. 技术文档
 
 - [应用启动、问答流程与协议复现](docs/p2-demo.md)
 - [可选模型网关](docs/model-gateway.md)
-- [测试与质量验证报告](TEST_REPORT.md)
-- [三轮问答评测](docs/rag-evaluation-summary.md)与[离线检索对照](docs/p2-rag-quality-comparison.md)
-- [来源与修改记录](docs/publication-sync.md)及[发布快照审查](docs/SAFE_SNAPSHOT_AUDIT.md)
+- [历史测试与质量验证报告](TEST_REPORT.md)
+- [RAG 检索对照实验](docs/p2-rag-quality-comparison.md)
+- [来源与修改记录](docs/publication-sync.md)
 
-## 许可证与来源
+## 10. 开源来源与许可证
 
-本项目基于 [ly1836/spring-ai-rag-demo](https://github.com/ly1836/spring-ai-rag-demo) 进行二次开发。原有知识问答与 ERP 功能和后续的流式响应改造、测试及评测工作，按仓库的来源与修改说明区分。
+本项目基于以下开源项目进行二次开发：
 
-项目采用 **Apache License 2.0**。许可条款、上游来源及第三方资源信息见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 与[第三方资源清单](docs/third-party-resources.md)。
+- 后端基础应用：[ly1836/spring-ai-rag-demo](https://github.com/ly1836/spring-ai-rag-demo)
+- 前端组件：[RAGFlow](https://github.com/infiniflow/ragflow)
+
+在原有应用基础上，主要完成了企业业务问答扩展、权限控制、SSE 流式响应优化、混合检索评测、百万级数据查询优化、Redis 缓存、MCP 工具服务及独立前端集成。
+
+项目采用 Apache License 2.0。
+
+具体许可条款、上游来源及第三方资源信息见 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和[第三方资源清单](docs/third-party-resources.md)。
 
 欢迎通过 Issues 交流问题与改进建议。
