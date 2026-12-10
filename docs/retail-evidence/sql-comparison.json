@@ -1,0 +1,1184 @@
+{
+  "mysql": "8.0.46",
+  "dataset": "uci-v1-full-572e36277c2390fb",
+  "scale": [
+    1067371,
+    1033036,
+    53628
+  ],
+  "results": {
+    "rare_country_using_date_index": {
+      "requests": 40,
+      "p50_ms": 13.085399994452018,
+      "p95_ms": 17.501599999377504,
+      "p99_ms": 24.200500003644265,
+      "qps": 73.88423264379415,
+      "raw_ms": [
+        12.548099999548867,
+        13.519000000087544,
+        12.236499998834915,
+        15.99460000579711,
+        17.501599999377504,
+        12.008599995169789,
+        10.472499998286366,
+        15.208400000119582,
+        11.072799999965355,
+        12.361400004010648,
+        12.309999990975484,
+        13.917200005380437,
+        12.848600003053434,
+        24.200500003644265,
+        12.649300013436005,
+        13.07799998903647,
+        11.23570000345353,
+        13.092799999867566,
+        11.835500001325272,
+        10.654199999407865,
+        13.192500002332963,
+        15.250500000547618,
+        12.66839999880176,
+        14.54340000054799,
+        12.11890000558924,
+        14.127299989922903,
+        10.953000004519708,
+        13.922700003604405,
+        19.25130000745412,
+        10.768699998152442,
+        14.813499990850687,
+        10.71349999983795,
+        14.702899992698804,
+        13.447200006339699,
+        11.035900010028854,
+        15.183900002739392,
+        16.775700001744553,
+        14.569499995559454,
+        11.293200004729442,
+        13.10640000156127
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "2970.84"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id",
+                "order_date"
+              ],
+              "key_length": "87",
+              "rows_examined_per_scan": 29531,
+              "rows_produced_per_join": 328,
+              "filtered": "10.00",
+              "index_condition": "((`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_order`.`order_date` >= TIMESTAMP'2010-04-01 00:00:00') and (`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-07-01 00:00:00'))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "17.74",
+                "eval_cost": "32.81",
+                "prefix_cost": "2970.84",
+                "data_read_per_join": "217K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ],
+              "attached_condition": "(`erp`.`retail_order`.`country` = 'France')"
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 50 row(s)  (cost=2818 rows=50) (actual time=0.902..10.2 rows=50 loops=1)\n    -> Filter: (retail_order.country = 'France')  (cost=2818 rows=2953) (actual time=0.899..10.2 rows=50 loops=1)\n        -> Index range scan on retail_order using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2010-04-01 00:00:00' <= order_date < '2011-07-01 00:00:00') (reverse), with index condition: ((retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_order.order_date >= TIMESTAMP'2010-04-01 00:00:00') and (retail_order.order_date < TIMESTAMP'2011-07-01 00:00:00'))  (cost=2818 rows=29531) (actual time=0.882..9.92 rows=2806 loops=1)\n",
+      "qps_at_4_workers": 230.08545662167793
+    },
+    "rare_country_using_eligible_indexes": {
+      "requests": 40,
+      "p50_ms": 4.645949993573595,
+      "p95_ms": 7.826700006262399,
+      "p99_ms": 9.918400013702922,
+      "qps": 199.0263630354842,
+      "raw_ms": [
+        3.2047999993665144,
+        5.898000003071502,
+        4.180599993560463,
+        6.395200005499646,
+        3.054800006793812,
+        4.477299997233786,
+        4.660799997509457,
+        3.5179999977117404,
+        4.038700004457496,
+        3.46469999931287,
+        6.872899990412407,
+        3.4734000073513016,
+        3.904500001226552,
+        3.722199995536357,
+        4.486100006033666,
+        3.8859000051161274,
+        5.487600006745197,
+        3.439099993556738,
+        4.157999996095896,
+        3.7890000094193965,
+        9.918400013702922,
+        5.975699998089112,
+        9.679399998276494,
+        4.638600003090687,
+        5.273000002489425,
+        5.798099999083206,
+        5.046999998739921,
+        4.650299990316853,
+        4.641599996830337,
+        4.687499997089617,
+        4.749100000481121,
+        4.506600002059713,
+        4.560599991236813,
+        5.237700010184199,
+        4.358400008641183,
+        5.9000999899581075,
+        5.457299994304776,
+        5.807399997138418,
+        5.973200008156709,
+        7.826700006262399
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "277.89"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "retail_order_country_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_country_date",
+              "used_key_parts": [
+                "dataset_id",
+                "country",
+                "order_date"
+              ],
+              "key_length": "409",
+              "rows_examined_per_scan": 424,
+              "rows_produced_per_join": 424,
+              "filtered": "100.00",
+              "index_condition": "((`erp`.`retail_order`.`country` = 'France') and (`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_order`.`order_date` >= TIMESTAMP'2010-04-01 00:00:00') and (`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-07-01 00:00:00'))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "235.50",
+                "eval_cost": "42.40",
+                "prefix_cost": "277.90",
+                "data_read_per_join": "281K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 50 row(s)  (cost=278 rows=50) (actual time=0.27..0.689 rows=50 loops=1)\n    -> Index range scan on retail_order using retail_order_country_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND country = 'France' AND '2010-04-01 00:00:00' <= order_date < '2011-07-01 00:00:00') (reverse), with index condition: ((retail_order.country = 'France') and (retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_order.order_date >= TIMESTAMP'2010-04-01 00:00:00') and (retail_order.order_date < TIMESTAMP'2011-07-01 00:00:00'))  (cost=278 rows=424) (actual time=0.266..0.683 rows=50 loops=1)\n",
+      "qps_at_4_workers": 724.7788292012808
+    },
+    "country_using_date_index": {
+      "requests": 40,
+      "p50_ms": 4.812499995750841,
+      "p95_ms": 6.657899997662753,
+      "p99_ms": 7.890099994256161,
+      "qps": 203.54317786790045,
+      "raw_ms": [
+        5.169199997908436,
+        4.15519998932723,
+        4.963700004736893,
+        3.813199989963323,
+        5.012400011764839,
+        5.523300002096221,
+        4.549699995550327,
+        7.890099994256161,
+        6.072800009860657,
+        4.835399988223799,
+        4.027100003440864,
+        5.902999997488223,
+        3.8662000006297603,
+        4.871400000411086,
+        4.266499992809258,
+        5.1340000063646585,
+        6.250799997360446,
+        4.969500005245209,
+        3.6246999952709302,
+        5.422100002760999,
+        3.4589999995660037,
+        4.786400008015335,
+        4.325799993239343,
+        4.94339999568183,
+        5.79299998935312,
+        4.789600003277883,
+        4.001599998446181,
+        4.637499994714744,
+        7.316099989111535,
+        6.657899997662753,
+        3.9293000008910894,
+        4.547200005617924,
+        4.860000000917353,
+        4.43670000822749,
+        4.080099999555387,
+        4.454099995200522,
+        3.5857000038959086,
+        5.801099992822856,
+        5.311300003086217,
+        4.3017999996664
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "2970.84"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id",
+                "order_date"
+              ],
+              "key_length": "87",
+              "rows_examined_per_scan": 29531,
+              "rows_produced_per_join": 328,
+              "filtered": "10.00",
+              "index_condition": "((`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_order`.`order_date` >= TIMESTAMP'2010-04-01 00:00:00') and (`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-07-01 00:00:00'))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "17.74",
+                "eval_cost": "32.81",
+                "prefix_cost": "2970.84",
+                "data_read_per_join": "217K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ],
+              "attached_condition": "(`erp`.`retail_order`.`country` = 'United Kingdom')"
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 50 row(s)  (cost=2818 rows=50) (actual time=0.901..0.949 rows=50 loops=1)\n    -> Filter: (retail_order.country = 'United Kingdom')  (cost=2818 rows=2953) (actual time=0.895..0.94 rows=50 loops=1)\n        -> Index range scan on retail_order using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2010-04-01 00:00:00' <= order_date < '2011-07-01 00:00:00') (reverse), with index condition: ((retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_order.order_date >= TIMESTAMP'2010-04-01 00:00:00') and (retail_order.order_date < TIMESTAMP'2011-07-01 00:00:00'))  (cost=2818 rows=29531) (actual time=0.884..0.917 rows=58 loops=1)\n",
+      "qps_at_4_workers": 744.0808369588822
+    },
+    "country_using_eligible_indexes": {
+      "requests": 40,
+      "p50_ms": 4.748099992866628,
+      "p95_ms": 6.928900009370409,
+      "p99_ms": 9.628999992855825,
+      "qps": 201.85413111383076,
+      "raw_ms": [
+        6.374300006427802,
+        5.955600005108863,
+        4.69889999658335,
+        4.359899990959093,
+        5.115399995702319,
+        5.575999995926395,
+        3.6620000028051436,
+        4.066099994815886,
+        4.820200003450736,
+        5.262099992251024,
+        4.6218000061344355,
+        5.679100009729154,
+        3.7844000034965575,
+        7.736500003375113,
+        6.928900009370409,
+        4.851799996686168,
+        4.705499988631345,
+        5.445000002509914,
+        4.984600003808737,
+        4.466400001547299,
+        3.493800002615899,
+        5.171700002392754,
+        4.31300001218915,
+        5.227000001468696,
+        4.979799996362999,
+        4.60179999936372,
+        5.169800002477132,
+        3.5218000120949,
+        4.79069999710191,
+        4.6925999922677875,
+        4.303699999582022,
+        4.655400000046939,
+        3.7474999990081415,
+        5.18039999587927,
+        9.628999992855825,
+        4.793999993125908,
+        4.4686000037472695,
+        4.214700005832128,
+        3.388400000403635,
+        4.459400006453507
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "2970.84"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "retail_order_country_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id",
+                "order_date"
+              ],
+              "key_length": "87",
+              "rows_examined_per_scan": 29531,
+              "rows_produced_per_join": 328,
+              "filtered": "10.00",
+              "index_condition": "((`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_order`.`order_date` >= TIMESTAMP'2010-04-01 00:00:00') and (`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-07-01 00:00:00'))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "17.74",
+                "eval_cost": "32.81",
+                "prefix_cost": "2970.84",
+                "data_read_per_join": "217K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ],
+              "attached_condition": "(`erp`.`retail_order`.`country` = 'United Kingdom')"
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 50 row(s)  (cost=2818 rows=50) (actual time=0.737..0.761 rows=50 loops=1)\n    -> Filter: (retail_order.country = 'United Kingdom')  (cost=2818 rows=2953) (actual time=0.733..0.754 rows=50 loops=1)\n        -> Index range scan on retail_order using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2010-04-01 00:00:00' <= order_date < '2011-07-01 00:00:00') (reverse), with index condition: ((retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_order.order_date >= TIMESTAMP'2010-04-01 00:00:00') and (retail_order.order_date < TIMESTAMP'2011-07-01 00:00:00'))  (cost=2818 rows=29531) (actual time=0.727..0.74 rows=58 loops=1)\n",
+      "qps_at_4_workers": 773.305494367373
+    },
+    "deep_offset": {
+      "requests": 40,
+      "p50_ms": 47.565999993821606,
+      "p95_ms": 53.35450000711717,
+      "p99_ms": 57.200299997930415,
+      "qps": 20.921920230583787,
+      "raw_ms": [
+        54.461399995489046,
+        46.40289999952074,
+        52.584299992304295,
+        46.88799999712501,
+        45.1393000112148,
+        47.15699999360368,
+        46.215800000936724,
+        42.73519999696873,
+        48.51860000053421,
+        45.886200008681044,
+        45.90189999726135,
+        26.611399996909313,
+        45.000800004345365,
+        50.70759999216534,
+        46.2857999955304,
+        53.004500005044974,
+        39.26020000653807,
+        50.21349999879021,
+        44.85889998613857,
+        47.53119999077171,
+        44.23690000839997,
+        47.6384999928996,
+        47.6007999968715,
+        52.58210000465624,
+        49.14969998935703,
+        47.01840000052471,
+        51.79949999728706,
+        51.156100002117455,
+        57.200299997930415,
+        49.39489999378566,
+        53.35450000711717,
+        53.03739999362733,
+        44.95750000933185,
+        49.33760000858456,
+        51.501900001312606,
+        45.91219998837914,
+        52.65759999747388,
+        44.6321000054013,
+        48.82569999608677,
+        44.25910000281874
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "2970.84"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "ref",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "retail_order_country_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id"
+              ],
+              "key_length": "82",
+              "ref": [
+                "const"
+              ],
+              "rows_examined_per_scan": 29531,
+              "rows_produced_per_join": 29531,
+              "filtered": "100.00",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "17.74",
+                "eval_cost": "2953.10",
+                "prefix_cost": "2970.84",
+                "data_read_per_join": "19M"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit/Offset: 25/20000 row(s)  (cost=2971 rows=25) (actual time=54.7..54.7 rows=25 loops=1)\n    -> Index lookup on retail_order using retail_order_date (dataset_id='uci-v1-full-572e36277c2390fb') (reverse)  (cost=2971 rows=29531) (actual time=0.487..53.5 rows=20025 loops=1)\n",
+      "qps_at_4_workers": 57.10204957092849
+    },
+    "keyset": {
+      "requests": 40,
+      "p50_ms": 4.52334999863524,
+      "p95_ms": 8.547000004909933,
+      "p99_ms": 9.590799993020482,
+      "qps": 208.73503957876653,
+      "raw_ms": [
+        4.835100000491366,
+        3.418199994484894,
+        4.60560001374688,
+        9.067399994819425,
+        4.109899993636645,
+        4.39439999172464,
+        3.9570999942952767,
+        4.651100010960363,
+        4.7952000022633,
+        3.3933000086108223,
+        4.262700007529929,
+        3.6271999997552484,
+        5.663600008119829,
+        4.57450000976678,
+        5.009700005757622,
+        3.292399997008033,
+        3.9579000003868714,
+        3.7551999994320795,
+        4.14989999262616,
+        4.88630001200363,
+        5.097200002637692,
+        8.547000004909933,
+        5.93749999825377,
+        5.14040001144167,
+        4.698700009612367,
+        5.024700003559701,
+        3.4479000023566186,
+        4.4721999875037,
+        4.419299992150627,
+        4.965100000845268,
+        4.4575000065378845,
+        5.288100001052953,
+        3.2669000065652654,
+        5.209399998420849,
+        4.8823999968590215,
+        4.024199995910749,
+        4.126899992115796,
+        4.3658999929903075,
+        9.590799993020482,
+        4.063800006406382
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "2970.84"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "retail_order_country_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id",
+                "order_date",
+                "id"
+              ],
+              "key_length": "91",
+              "rows_examined_per_scan": 29532,
+              "rows_produced_per_join": 10498,
+              "filtered": "100.00",
+              "index_condition": "((`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and ((`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-03-18 09:17:00') or ((`erp`.`retail_order`.`order_date` = TIMESTAMP'2011-03-18 09:17:00') and (`erp`.`retail_order`.`id` < 649288))))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "17.74",
+                "eval_cost": "1049.89",
+                "prefix_cost": "2970.84",
+                "data_read_per_join": "6M"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 25 row(s)  (cost=8357 rows=25) (actual time=0.605..0.609 rows=25 loops=1)\n    -> Index range scan on retail_order using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND order_date < '2011-03-18 09:17:00') OR (dataset_id = 'uci-v1-full-572e36277c2390fb' AND order_date = '2011-03-18 09:17:00' AND id < 649288) (reverse), with index condition: ((retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and ((retail_order.order_date < TIMESTAMP'2011-03-18 09:17:00') or ((retail_order.order_date = TIMESTAMP'2011-03-18 09:17:00') and (retail_order.id < 649288))))  (cost=8357 rows=29532) (actual time=0.605..0.607 rows=25 loops=1)\n",
+      "qps_at_4_workers": 848.6352883016826
+    },
+    "date_without_country": {
+      "requests": 40,
+      "p50_ms": 4.70560000394471,
+      "p95_ms": 5.606500009889714,
+      "p99_ms": 10.263199990731664,
+      "qps": 204.479010493801,
+      "raw_ms": [
+        3.8933000032557175,
+        3.943099989555776,
+        4.875400001765229,
+        5.563300001085736,
+        4.151200002525002,
+        4.557899999781512,
+        3.8692999951308593,
+        3.6324999964563176,
+        4.5855000062147155,
+        4.644100001314655,
+        5.103200004668906,
+        8.606899995356798,
+        4.24399999610614,
+        4.462899989448488,
+        4.910300005576573,
+        5.094599997391924,
+        5.606500009889714,
+        4.953999989083968,
+        5.406700001913123,
+        4.49589999334421,
+        5.105699994601309,
+        5.086100005428307,
+        4.60919999750331,
+        3.71140000061132,
+        4.03589999768883,
+        4.602399989380501,
+        4.491600004257634,
+        4.914899996947497,
+        5.205399997066706,
+        4.767100006574765,
+        10.263199990731664,
+        4.787600002600811,
+        5.102900002384558,
+        5.580299999564886,
+        3.7734000070486218,
+        3.5905999975511804,
+        4.573599988361821,
+        4.429099994013086,
+        5.117699998663738,
+        5.064400000264868
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "1725.90"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_order",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY",
+                "dataset_id",
+                "retail_order_date",
+                "retail_order_country_date",
+                "dataset_id_2"
+              ],
+              "key": "retail_order_date",
+              "used_key_parts": [
+                "dataset_id",
+                "order_date"
+              ],
+              "key_length": "87",
+              "rows_examined_per_scan": 2637,
+              "rows_produced_per_join": 2637,
+              "filtered": "100.00",
+              "index_condition": "((`erp`.`retail_order`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_order`.`order_date` >= TIMESTAMP'2011-10-01 00:00:00') and (`erp`.`retail_order`.`order_date` < TIMESTAMP'2011-11-01 00:00:00'))",
+              "backward_index_scan": true,
+              "cost_info": {
+                "read_cost": "1462.20",
+                "eval_cost": "263.70",
+                "prefix_cost": "1725.90",
+                "data_read_per_join": "1M"
+              },
+              "used_columns": [
+                "dataset_id",
+                "id",
+                "invoice",
+                "order_date",
+                "country",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Limit: 25 row(s)  (cost=1726 rows=25) (actual time=0.468..0.478 rows=25 loops=1)\n    -> Index range scan on retail_order using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2011-10-01 00:00:00' <= order_date < '2011-11-01 00:00:00') (reverse), with index condition: ((retail_order.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_order.order_date >= TIMESTAMP'2011-10-01 00:00:00') and (retail_order.order_date < TIMESTAMP'2011-11-01 00:00:00'))  (cost=1726 rows=2637) (actual time=0.467..0.476 rows=25 loops=1)\n"
+    },
+    "country_without_dataset": {
+      "requests": 40,
+      "p50_ms": 2.95245000597788,
+      "p95_ms": 4.070800001500174,
+      "p99_ms": 9.33110000914894,
+      "qps": 325.52984047191114,
+      "raw_ms": [
+        3.452300006756559,
+        3.995599996414967,
+        4.466599988518283,
+        3.5038000060012564,
+        3.3127999922726303,
+        3.3712000004015863,
+        9.33110000914894,
+        3.215700009604916,
+        2.554899998358451,
+        2.215000000433065,
+        1.8259999924339354,
+        2.3270999954547733,
+        1.556600007461384,
+        3.215499993530102,
+        2.4031999928411096,
+        1.803399994969368,
+        2.246999996714294,
+        3.0441999988397583,
+        2.964700004667975,
+        3.795399999944493,
+        2.659299992956221,
+        3.1716000084998086,
+        2.9402000072877854,
+        3.2092000037664548,
+        3.066299992497079,
+        4.070800001500174,
+        2.736399997957051,
+        3.156699996907264,
+        3.6540000000968575,
+        2.7277999906800687,
+        2.542900008847937,
+        2.1115000126883388,
+        3.2439999922644347,
+        2.757399997790344,
+        3.8188999897101894,
+        2.811500002280809,
+        2.6095000066561624,
+        2.1616000012727454,
+        2.3699000012129545,
+        2.3213000094983727
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "1797.61"
+          },
+          "table": {
+            "table_name": "retail_order",
+            "access_type": "range",
+            "possible_keys": [
+              "retail_order_country_date"
+            ],
+            "key": "retail_order_country_date",
+            "used_key_parts": [
+              "dataset_id",
+              "country"
+            ],
+            "key_length": "404",
+            "rows_examined_per_scan": 5906,
+            "rows_produced_per_join": 5906,
+            "filtered": "100.00",
+            "using_index_for_skip_scan": true,
+            "cost_info": {
+              "read_cost": "1207.01",
+              "eval_cost": "590.60",
+              "prefix_cost": "1797.61",
+              "data_read_per_join": "3M"
+            },
+            "used_columns": [
+              "country"
+            ],
+            "attached_condition": "(`erp`.`retail_order`.`country` = 'France')"
+          }
+        }
+      },
+      "analyze": "-> Aggregate: count(0)  (cost=2388 rows=1) (actual time=2.42..2.42 rows=1 loops=1)\n    -> Filter: (retail_order.country = 'France')  (cost=1798 rows=5906) (actual time=0.14..2.29 rows=800 loops=1)\n        -> Covering index skip scan on retail_order using retail_order_country_date over country = 'France'  (cost=1798 rows=5906) (actual time=0.134..2.19 rows=800 loops=1)\n"
+    },
+    "month_aggregate": {
+      "requests": 8,
+      "p50_ms": 277.44394999172073,
+      "p95_ms": 282.259100000374,
+      "p99_ms": 282.259100000374,
+      "qps": 3.6369386032983395,
+      "raw_ms": [
+        261.87360000039916,
+        278.0985999997938,
+        276.81999999913387,
+        282.259100000374,
+        276.92359998764005,
+        279.2990999878384,
+        277.9642999958014,
+        266.36759999382775
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "92601.89"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "grouping_operation": {
+              "using_filesort": true,
+              "cost_info": {
+                "sort_cost": "56718.00"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "o",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "dataset_id",
+                      "retail_order_date",
+                      "retail_order_country_date",
+                      "dataset_id_2"
+                    ],
+                    "key": "retail_order_date",
+                    "used_key_parts": [
+                      "dataset_id",
+                      "order_date"
+                    ],
+                    "key_length": "87",
+                    "rows_examined_per_scan": 2637,
+                    "rows_produced_per_join": 2637,
+                    "filtered": "100.00",
+                    "using_index": true,
+                    "cost_info": {
+                      "read_cost": "298.06",
+                      "eval_cost": "263.70",
+                      "prefix_cost": "561.76",
+                      "data_read_per_join": "1M"
+                    },
+                    "used_columns": [
+                      "dataset_id",
+                      "id",
+                      "order_date"
+                    ],
+                    "attached_condition": "((`erp`.`o`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`o`.`order_date` >= TIMESTAMP'2011-10-01 00:00:00') and (`erp`.`o`.`order_date` < TIMESTAMP'2011-11-01 00:00:00'))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "l",
+                    "access_type": "ref",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "retail_line_order",
+                      "retail_line_sku"
+                    ],
+                    "key": "retail_line_order",
+                    "used_key_parts": [
+                      "dataset_id",
+                      "order_id"
+                    ],
+                    "key_length": "86",
+                    "ref": [
+                      "const",
+                      "erp.o.id"
+                    ],
+                    "rows_examined_per_scan": 21,
+                    "rows_produced_per_join": 56717,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "29650.33",
+                      "eval_cost": "5671.80",
+                      "prefix_cost": "35883.89",
+                      "data_read_per_join": "12M"
+                    },
+                    "used_columns": [
+                      "dataset_id",
+                      "source_row",
+                      "order_id",
+                      "quantity",
+                      "unit_price"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Group aggregate: sum(l.quantity), sum((l.quantity * l.unit_price)), count(distinct o.id)  (cost=41556 rows=238) (actual time=16.4..333 rows=26 loops=1)\n    -> Nested loop inner join  (cost=35884 rows=56718) (actual time=3.39..311 rows=59969 loops=1)\n        -> Sort: DATE(o.order_date)  (cost=562 rows=2637) (actual time=3.3..4.37 rows=2637 loops=1)\n            -> Filter: ((o.dataset_id = 'uci-v1-full-572e36277c2390fb') and (o.order_date >= TIMESTAMP'2011-10-01 00:00:00') and (o.order_date < TIMESTAMP'2011-11-01 00:00:00'))  (cost=562 rows=2637) (actual time=0.261..1.9 rows=2637 loops=1)\n                -> Index range scan on o using retail_order_date over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2011-10-01 00:00:00' <= order_date < '2011-11-01 00:00:00')  (cost=562 rows=2637) (actual time=0.257..1.37 rows=2637 loops=1)\n        -> Index lookup on l using retail_line_order (dataset_id='uci-v1-full-572e36277c2390fb', order_id=o.id)  (cost=11.2 rows=21.5) (actual time=0.0544..0.115 rows=22.7 loops=2637)\n"
+    },
+    "full_period_aggregate": {
+      "requests": 8,
+      "p50_ms": 15498.54200000118,
+      "p95_ms": 16766.01059999666,
+      "p99_ms": 16766.01059999666,
+      "qps": 0.06869191155437822,
+      "raw_ms": [
+        15373.874500000966,
+        16016.439200000605,
+        15623.209500001394,
+        12366.101499996148,
+        13725.241399995866,
+        16322.120500000892,
+        16766.01059999666,
+        10269.014399993466
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "46923.85"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "grouping_operation": {
+              "using_filesort": true,
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "o",
+                    "access_type": "ref",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "dataset_id",
+                      "retail_order_date",
+                      "retail_order_country_date",
+                      "dataset_id_2"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "dataset_id"
+                    ],
+                    "key_length": "82",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 29531,
+                    "rows_produced_per_join": 3280,
+                    "filtered": "11.11",
+                    "cost_info": {
+                      "read_cost": "17.74",
+                      "eval_cost": "328.06",
+                      "prefix_cost": "2970.84",
+                      "data_read_per_join": "2M"
+                    },
+                    "used_columns": [
+                      "dataset_id",
+                      "id",
+                      "order_date"
+                    ],
+                    "attached_condition": "((`erp`.`o`.`order_date` >= TIMESTAMP'2009-12-01 00:00:00') and (`erp`.`o`.`order_date` < TIMESTAMP'2011-12-11 00:00:00'))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "l",
+                    "access_type": "ref",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "retail_line_order",
+                      "retail_line_sku"
+                    ],
+                    "key": "retail_line_order",
+                    "used_key_parts": [
+                      "dataset_id",
+                      "order_id"
+                    ],
+                    "key_length": "86",
+                    "ref": [
+                      "const",
+                      "erp.o.id"
+                    ],
+                    "rows_examined_per_scan": 21,
+                    "rows_produced_per_join": 70560,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "36896.99",
+                      "eval_cost": "7056.02",
+                      "prefix_cost": "46923.85",
+                      "data_read_per_join": "15M"
+                    },
+                    "used_columns": [
+                      "dataset_id",
+                      "source_row",
+                      "order_id",
+                      "quantity",
+                      "unit_price"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "analyze": "-> Group aggregate: sum(l.quantity), sum((l.quantity * l.unit_price)), count(distinct o.id)  (cost=164276 rows=797) (actual time=79.5..14101 rows=604 loops=1)\n    -> Nested loop inner join  (cost=100760 rows=635168) (actual time=58.2..13623 rows=1.03e+6 loops=1)\n        -> Sort: DATE(o.order_date)  (cost=346 rows=29531) (actual time=58.1..87.1 rows=53628 loops=1)\n            -> Filter: ((o.order_date >= TIMESTAMP'2009-12-01 00:00:00') and (o.order_date < TIMESTAMP'2011-12-11 00:00:00'))  (cost=346 rows=29531) (actual time=0.266..39 rows=53628 loops=1)\n                -> Index lookup on o using PRIMARY (dataset_id='uci-v1-full-572e36277c2390fb')  (cost=346 rows=29531) (actual time=0.263..33.2 rows=53628 loops=1)\n        -> Index lookup on l using retail_line_order (dataset_id='uci-v1-full-572e36277c2390fb', order_id=o.id)  (cost=11.2 rows=21.5) (actual time=0.147..0.251 rows=19.3 loops=53628)\n"
+    },
+    "month_rollup": {
+      "requests": 40,
+      "p50_ms": 3.122199996141717,
+      "p95_ms": 4.026599999633618,
+      "p99_ms": 8.312400008435361,
+      "qps": 305.1946416969787,
+      "raw_ms": [
+        3.4911999973701313,
+        3.7868999934289604,
+        3.44099999347236,
+        1.9688000029418617,
+        4.026599999633618,
+        3.867000006721355,
+        3.703999987919815,
+        3.6862999986624345,
+        3.3101000008173287,
+        3.054800006793812,
+        2.6366000092821196,
+        3.0719999922439456,
+        2.8430999955162406,
+        2.8432999970391393,
+        3.1476999865844846,
+        8.312400008435361,
+        2.5951000134227797,
+        4.071000003023073,
+        2.0952000049874187,
+        3.096700005698949,
+        3.452699995250441,
+        3.085000003920868,
+        2.7547999925445765,
+        2.955400006612763,
+        3.3565000048838556,
+        3.302800003439188,
+        3.897800008417107,
+        3.078199995798059,
+        3.760000006877817,
+        2.627499998197891,
+        3.0607999942731112,
+        2.2625999990850687,
+        2.3401000071316957,
+        2.9209000058472157,
+        3.2136999943759292,
+        3.2916000054683536,
+        2.4948999925982207,
+        3.4398999996483326,
+        3.0895000090822577,
+        3.3687999966787174
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "6.06"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_sales_daily",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY"
+              ],
+              "key": "PRIMARY",
+              "used_key_parts": [
+                "dataset_id",
+                "sale_date"
+              ],
+              "key_length": "85",
+              "rows_examined_per_scan": 26,
+              "rows_produced_per_join": 26,
+              "filtered": "100.00",
+              "cost_info": {
+                "read_cost": "3.46",
+                "eval_cost": "2.60",
+                "prefix_cost": "6.06",
+                "data_read_per_join": "2K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "sale_date",
+                "net_units",
+                "net_gbp",
+                "invoice_count"
+              ],
+              "attached_condition": "((`erp`.`retail_sales_daily`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_sales_daily`.`sale_date` >= DATE'2011-10-01') and (`erp`.`retail_sales_daily`.`sale_date` < DATE'2011-11-01'))"
+            }
+          }
+        }
+      },
+      "analyze": "-> Filter: ((retail_sales_daily.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_sales_daily.sale_date >= DATE'2011-10-01') and (retail_sales_daily.sale_date < DATE'2011-11-01'))  (cost=5.87 rows=26) (actual time=0.0496..0.057 rows=26 loops=1)\n    -> Index range scan on retail_sales_daily using PRIMARY over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2011-10-01' <= sale_date < '2011-11-01')  (cost=5.87 rows=26) (actual time=0.034..0.0383 rows=26 loops=1)\n"
+    },
+    "full_period_rollup": {
+      "requests": 40,
+      "p50_ms": 10.794699999678414,
+      "p95_ms": 13.897299999371171,
+      "p99_ms": 15.717100002802908,
+      "qps": 89.93750018447831,
+      "raw_ms": [
+        9.6103999967454,
+        11.688099999446422,
+        10.85130000137724,
+        10.28379998751916,
+        11.070300010032952,
+        15.39690000936389,
+        10.531299994909205,
+        10.402500003692694,
+        10.427799992612563,
+        10.12980000814423,
+        11.905099992873147,
+        11.248400012846105,
+        11.227199996937998,
+        13.897299999371171,
+        10.375500001828186,
+        9.461100009502843,
+        11.679600007482804,
+        10.738099997979589,
+        9.819899991271086,
+        9.028499989653938,
+        10.031000012531877,
+        13.437600006000139,
+        10.714999996707775,
+        11.72690000385046,
+        11.043899998185225,
+        12.302799994358793,
+        10.981400002492592,
+        10.32689999556169,
+        11.387399994418956,
+        15.717100002802908,
+        12.34169999952428,
+        10.042199995950796,
+        9.816300007514656,
+        11.398999995435588,
+        10.636899998644367,
+        11.313700000755489,
+        13.193200007663108,
+        9.620800003176555,
+        9.356599999591708,
+        9.348400009912439
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "122.14"
+          },
+          "ordering_operation": {
+            "using_filesort": false,
+            "table": {
+              "table_name": "retail_sales_daily",
+              "access_type": "range",
+              "possible_keys": [
+                "PRIMARY"
+              ],
+              "key": "PRIMARY",
+              "used_key_parts": [
+                "dataset_id",
+                "sale_date"
+              ],
+              "key_length": "85",
+              "rows_examined_per_scan": 604,
+              "rows_produced_per_join": 604,
+              "filtered": "100.00",
+              "cost_info": {
+                "read_cost": "61.74",
+                "eval_cost": "60.40",
+                "prefix_cost": "122.14",
+                "data_read_per_join": "66K"
+              },
+              "used_columns": [
+                "dataset_id",
+                "sale_date",
+                "net_units",
+                "net_gbp",
+                "invoice_count"
+              ],
+              "attached_condition": "((`erp`.`retail_sales_daily`.`dataset_id` = 'uci-v1-full-572e36277c2390fb') and (`erp`.`retail_sales_daily`.`sale_date` >= DATE'2009-12-01') and (`erp`.`retail_sales_daily`.`sale_date` < DATE'2011-12-11'))"
+            }
+          }
+        }
+      },
+      "analyze": "-> Filter: ((retail_sales_daily.dataset_id = 'uci-v1-full-572e36277c2390fb') and (retail_sales_daily.sale_date >= DATE'2009-12-01') and (retail_sales_daily.sale_date < DATE'2011-12-11'))  (cost=121 rows=604) (actual time=0.0874..0.537 rows=604 loops=1)\n    -> Index range scan on retail_sales_daily using PRIMARY over (dataset_id = 'uci-v1-full-572e36277c2390fb' AND '2009-12-01' <= sale_date < '2011-12-11')  (cost=121 rows=604) (actual time=0.0846..0.467 rows=604 loops=1)\n"
+    }
+  },
+  "matched_results": true
+}

@@ -11,4 +11,4 @@
 - 运行要求：x86-64 CPU 支持 AVX2
 - 许可证：Apache-2.0
 
-模型与分词器固定为同一上游修订，`model.onnx` 和 `tokenizer.json` 均使用 Git LFS 管理。构建前必须把两个文件完整下载到本地，并依次通过 LFS 对象检查和 `EmbeddingModelResourceTest` 本地资源校验；替换任一资源后必须同步更新资源测试中的固定哈希、`EmbeddingModelMetadata.CURRENT_MODEL_ID`，并重新导入全部受管知识文档，禁止混用不同模型生成的向量。Dockerfile 保持通用 Maven 打包流程，不单独维护模型哈希。
+模型与分词器固定为同一上游修订。源码发布中保留资产标识与许可，两份文件在构建前由 `python scripts/fetch_embedding_model.py` 下载到当前目录并校验 SHA-256。零售 BAT 和 Dockerfile 都调用同一脚本。已有校验匹配的文件可离线复用，Maven 的 `EmbeddingModelResourceTest` 再次检查打包资源。替换任一资产需要同步更新校验值和 `EmbeddingModelMetadata.CURRENT_MODEL_ID`，并重新索引受管文档。

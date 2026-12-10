@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "id": "uci-v1-full-572e36277c2390fb",
+    "profile": "full",
+    "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "source_rows": 1067371,
+    "raw_rows": 1067371,
+    "valid_rows": 1067371,
+    "duplicate_rows": 34335,
+    "line_rows": 1033036,
+    "product_rows": 5304,
+    "order_rows": 53628,
+    "customer_rows": 5942,
+    "loaded_at": "2026-12-05T03:45:12.000Z",
+    "source": "UCI Online Retail II (CC BY 4.0)",
+    "inventoryAndProcurement": "simulation",
+    "activeDocuments": 11
+  },
+  "checks": [
+    "frontend served",
+    "retail API requires credentials",
+    "browser request header required",
+    "authenticated identity overrides supplied tenant and actor headers",
+    "employee denied for sales",
+    "employee denied for orders",
+    "finance denied for inventory?warehouse=1",
+    "warehouse denied for inventory?warehouse=2",
+    "employee denied for cache",
+    "legacy dynamic tools closed in retail",
+    "unknown date rejected",
+    "null edit fields rejected",
+    "JSON parse errors rejected",
+    "sales response reconciles to independent MySQL query",
+    "order cursor and paged lines work",
+    "optimistic writes: one success, one conflict; stock restored",
+    "committed product edit is immediately visible through direct reads",
+    "simulation supplier and procurement lookups",
+    "product cursor page",
+    "department and account management plus inactive login rejection",
+    "denied stock write and account administration recorded in audit"
+  ],
+  "sales_reference": {
+    "net_gbp": "75602.510000",
+    "net_units": "32936",
+    "invoice_count": 127
+  }
+}

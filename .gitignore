@@ -13,6 +13,10 @@ __pycache__/
 *.log
 logs/
 test-data/
+*.onnx
+*.safetensors
+/src/main/resources/models/embedding/tokenizer.json
+/src/main/resources/models/embedding/.embedding-*/
 .idea/
 .vscode/
 *.iml

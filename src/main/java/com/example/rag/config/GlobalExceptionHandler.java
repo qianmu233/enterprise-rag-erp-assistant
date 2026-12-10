@@ -33,6 +33,21 @@ public class GlobalExceptionHandler {
 
 	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+	@ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+	public org.springframework.http.ResponseEntity<RespVO<?>> handleStatus(
+			org.springframework.web.server.ResponseStatusException e) {
+		return org.springframework.http.ResponseEntity.status(e.getStatusCode())
+			.body(RespVO.error("HTTP_" + e.getStatusCode().value(), e.getReason(), null));
+	}
+
+	@ExceptionHandler({org.springframework.web.bind.MissingServletRequestParameterException.class,
+		org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,
+		org.springframework.http.converter.HttpMessageNotReadableException.class})
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public RespVO<?> handleInvalidRequest(Exception e) {
+		return RespVO.error("PARAM_ERROR", "Invalid request parameters", null);
+	}
+
 	/** 处理知识文档解析、嵌入和向量基础设施异常，隐藏内部细节。 */
 	@ExceptionHandler(KnowledgeInfrastructureException.class)
 	public RespVO<?> handleKnowledgeInfrastructure(KnowledgeInfrastructureException e) {

@@ -1,0 +1,4 @@
+-r requirements-eval.txt
+redis==7.0.1
+psutil>=5.9,<8
+playwright==1.65.3

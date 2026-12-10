@@ -1,0 +1,101 @@
+{
+  "mysql": "8.0.46",
+  "datasets": [
+    {
+      "manifest": {
+        "id": "uci-v1-demo-572e36277c2390fb",
+        "profile": "demo",
+        "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+        "source_rows": 1067371,
+        "raw_rows": 2380,
+        "valid_rows": 2380,
+        "duplicate_rows": 36,
+        "line_rows": 2344,
+        "product_rows": 1162,
+        "order_rows": 112,
+        "customer_rows": 90,
+        "loaded_at": "2026-12-05 03:47:56"
+      },
+      "actual": {
+        "raw": 2380,
+        "line": 2344,
+        "order": 112,
+        "product": 1162,
+        "customer": 90,
+        "inventory": 3486,
+        "warehouse": 3,
+        "supplier": 12,
+        "purchase": 418,
+        "sales_daily": 1,
+        "dispositions": {
+          "valid": 2344,
+          "duplicate": 36
+        }
+      }
+    },
+    {
+      "manifest": {
+        "id": "uci-v1-full-572e36277c2390fb",
+        "profile": "full",
+        "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+        "source_rows": 1067371,
+        "raw_rows": 1067371,
+        "valid_rows": 1067371,
+        "duplicate_rows": 34335,
+        "line_rows": 1033036,
+        "product_rows": 5304,
+        "order_rows": 53628,
+        "customer_rows": 5942,
+        "loaded_at": "2026-12-05 03:45:12"
+      },
+      "actual": {
+        "raw": 1067371,
+        "line": 1033036,
+        "order": 53628,
+        "product": 5304,
+        "customer": 5942,
+        "inventory": 15912,
+        "warehouse": 3,
+        "supplier": 12,
+        "purchase": 1993,
+        "sales_daily": 604,
+        "dispositions": {
+          "valid": 1033036,
+          "duplicate": 34335
+        }
+      }
+    },
+    {
+      "manifest": {
+        "id": "uci-v1-test-572e36277c2390fb",
+        "profile": "test",
+        "source_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+        "source_rows": 1067371,
+        "raw_rows": 100018,
+        "valid_rows": 100018,
+        "duplicate_rows": 1094,
+        "line_rows": 98924,
+        "product_rows": 3752,
+        "order_rows": 5524,
+        "customer_rows": 1734,
+        "loaded_at": "2026-12-05 03:48:59"
+      },
+      "actual": {
+        "raw": 100018,
+        "line": 98924,
+        "order": 5524,
+        "product": 3752,
+        "customer": 1734,
+        "inventory": 11256,
+        "warehouse": 3,
+        "supplier": 12,
+        "purchase": 1417,
+        "sales_daily": 65,
+        "dispositions": {
+          "valid": 98924,
+          "duplicate": 1094
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 package com.example.rag.config;
 
 import java.io.IOException;
+import com.example.rag.retail.RetailAccess;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
@@ -28,6 +30,9 @@ import org.springframework.stereotype.Component;
 @Order(1)
 public class TenantFilter implements Filter {
 
+	@Autowired(required = false)
+	private RetailAccess retailAccess;
+
 	private static final Logger log = LoggerFactory.getLogger(TenantFilter.class);
 
 	private static final String HEADER_ENT_CODE = "X-Ent-Code";
@@ -45,7 +50,16 @@ public class TenantFilter implements Filter {
 			return;
 		}
 
-		String entCode = httpRequest.getHeader(HEADER_ENT_CODE);
+		RetailAccess.Actor actor = null;
+		if (retailAccess != null) {
+			var principal = httpRequest.getUserPrincipal();
+			actor = principal == null ? null : retailAccess.authenticated(principal.getName());
+			if (actor == null) {
+				((HttpServletResponse) response).sendError(401);
+				return;
+			}
+		}
+		String entCode = actor == null ? httpRequest.getHeader(HEADER_ENT_CODE) : actor.entCode();
 
 		if (entCode == null || entCode.isBlank()) {
 			log.warn("请求缺少租户标识 Header: {}, URI: {}", HEADER_ENT_CODE, httpRequest.getRequestURI());
@@ -58,7 +72,7 @@ public class TenantFilter implements Filter {
 
 		try {
 			TenantContext.setEntCode(entCode);
-			String userId = httpRequest.getHeader(HEADER_USER_ID);
+			String userId = actor == null ? httpRequest.getHeader(HEADER_USER_ID) : actor.userId();
 			if (userId != null && !userId.isBlank()) {
 				TenantContext.setUserId(userId);
 			}

@@ -5,3 +5,6 @@ target
 .env
 .env.*
 **/__pycache__
+src/main/resources/models/embedding/model.onnx
+src/main/resources/models/embedding/tokenizer.json
+src/main/resources/models/embedding/.embedding-*

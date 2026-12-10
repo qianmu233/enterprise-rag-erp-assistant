@@ -1,0 +1,386 @@
+{
+  "dataset": "uci-v1-full-572e36277c2390fb",
+  "total": 32,
+  "correct": 32,
+  "metrics": {
+    "requests": 32,
+    "p50_ms": 77.64070000121137,
+    "p95_ms": 106.40030000649858,
+    "p99_ms": 228.83500000170898,
+    "qps": 12.182366678943094,
+    "raw_ms": [
+      64.09899999562185,
+      76.42369999666698,
+      77.44749999255873,
+      64.67159999010619,
+      63.531899999361485,
+      66.12040000618435,
+      90.48249998886604,
+      81.16659999359399,
+      68.33340000594035,
+      75.91070000489708,
+      80.96269999805372,
+      65.87360000412446,
+      86.63780000642873,
+      76.30190000054426,
+      78.87499999196734,
+      79.09169999766164,
+      77.83390000986401,
+      77.14690000284463,
+      75.13560001098085,
+      78.0945000005886,
+      71.69739999517333,
+      60.01500001002569,
+      59.61789999855682,
+      60.37580000702292,
+      86.56539999356028,
+      89.56989999569487,
+      228.83500000170898,
+      83.77610000025015,
+      82.03320000029635,
+      102.21880000608508,
+      91.50170000793878,
+      106.40030000649858
+    ]
+  },
+  "cases": [
+    {
+      "id": "sales-01",
+      "role": "finance",
+      "question": "2010-01-01 至 2010-02-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 64.09899999562185,
+      "expected": [
+        "622479.502000",
+        374510,
+        1633
+      ]
+    },
+    {
+      "id": "sales-02",
+      "role": "finance",
+      "question": "2010-02-01 至 2010-03-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 76.42369999666698,
+      "expected": [
+        "531265.366000",
+        367501,
+        1969
+      ]
+    },
+    {
+      "id": "sales-03",
+      "role": "finance",
+      "question": "2010-03-01 至 2010-04-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 77.44749999255873,
+      "expected": [
+        "763247.241000",
+        488012,
+        2367
+      ]
+    },
+    {
+      "id": "sales-04",
+      "role": "finance",
+      "question": "2010-04-01 至 2010-05-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 64.67159999010619,
+      "expected": [
+        "587926.692000",
+        350478,
+        1892
+      ]
+    },
+    {
+      "id": "sales-05",
+      "role": "finance",
+      "question": "2010-05-01 至 2010-06-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 63.531899999361485,
+      "expected": [
+        "613270.720000",
+        362771,
+        2418
+      ]
+    },
+    {
+      "id": "sales-06",
+      "role": "finance",
+      "question": "2010-06-01 至 2010-07-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 66.12040000618435,
+      "expected": [
+        "677073.870000",
+        386447,
+        2216
+      ]
+    },
+    {
+      "id": "sales-07",
+      "role": "finance",
+      "question": "2010-07-01 至 2010-08-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 90.48249998886604,
+      "expected": [
+        "573333.690000",
+        301176,
+        2017
+      ]
+    },
+    {
+      "id": "sales-08",
+      "role": "finance",
+      "question": "2010-08-01 至 2010-09-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 81.16659999359399,
+      "expected": [
+        "654774.390000",
+        450775,
+        1877
+      ]
+    },
+    {
+      "id": "sales-09",
+      "role": "finance",
+      "question": "2010-09-01 至 2010-10-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 68.33340000594035,
+      "expected": [
+        "851105.961000",
+        476808,
+        2375
+      ]
+    },
+    {
+      "id": "sales-10",
+      "role": "finance",
+      "question": "2010-10-01 至 2010-11-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 75.91070000489708,
+      "expected": [
+        "1041685.610000",
+        599658,
+        2965
+      ]
+    },
+    {
+      "id": "sales-11",
+      "role": "finance",
+      "question": "2010-11-01 至 2010-12-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 80.96269999805372,
+      "expected": [
+        "1416697.202000",
+        670570,
+        3669
+      ]
+    },
+    {
+      "id": "sales-12",
+      "role": "finance",
+      "question": "2010-12-01 至 2011-01-01（不含）净销售额、净销量和发票数各是多少？",
+      "correct": true,
+      "elapsed_ms": 65.87360000412446,
+      "expected": [
+        "746723.610000",
+        341038,
+        2025
+      ]
+    },
+    {
+      "id": "inventory-01",
+      "role": "warehouse",
+      "question": "一号仓库商品 16218 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 86.63780000642873,
+      "expected": true
+    },
+    {
+      "id": "inventory-02",
+      "role": "warehouse",
+      "question": "一号仓库商品 20825 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 76.30190000054426,
+      "expected": true
+    },
+    {
+      "id": "inventory-03",
+      "role": "warehouse",
+      "question": "一号仓库商品 20837 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 78.87499999196734,
+      "expected": true
+    },
+    {
+      "id": "inventory-04",
+      "role": "warehouse",
+      "question": "一号仓库商品 21003 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 79.09169999766164,
+      "expected": true
+    },
+    {
+      "id": "inventory-05",
+      "role": "warehouse",
+      "question": "一号仓库商品 21259 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 77.83390000986401,
+      "expected": true
+    },
+    {
+      "id": "inventory-06",
+      "role": "warehouse",
+      "question": "一号仓库商品 21536 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 77.14690000284463,
+      "expected": true
+    },
+    {
+      "id": "inventory-07",
+      "role": "warehouse",
+      "question": "一号仓库商品 10133 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 75.13560001098085,
+      "expected": false
+    },
+    {
+      "id": "inventory-08",
+      "role": "warehouse",
+      "question": "一号仓库商品 16258A 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 78.0945000005886,
+      "expected": false
+    },
+    {
+      "id": "inventory-09",
+      "role": "warehouse",
+      "question": "一号仓库商品 21523 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 71.69739999517333,
+      "expected": false
+    },
+    {
+      "id": "inventory-10",
+      "role": "warehouse",
+      "question": "一号仓库商品 21524 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 60.01500001002569,
+      "expected": false
+    },
+    {
+      "id": "inventory-11",
+      "role": "warehouse",
+      "question": "一号仓库商品 21854 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 59.61789999855682,
+      "expected": false
+    },
+    {
+      "id": "inventory-12",
+      "role": "warehouse",
+      "question": "一号仓库商品 22080 是否触发补货预警？",
+      "correct": true,
+      "elapsed_ms": 60.37580000702292,
+      "expected": false
+    },
+    {
+      "id": "orders-01",
+      "role": "finance",
+      "question": "2010-01-01 至 2010-02-01 英国最近四张发票号是什么？",
+      "correct": true,
+      "elapsed_ms": 86.56539999356028,
+      "expected": [
+        "496348",
+        "496347",
+        "496346",
+        "496345"
+      ]
+    },
+    {
+      "id": "orders-03",
+      "role": "finance",
+      "question": "2010-03-01 至 2010-04-01 英国最近四张发票号是什么？",
+      "correct": true,
+      "elapsed_ms": 89.56989999569487,
+      "expected": [
+        "503429",
+        "503428",
+        "503427",
+        "503426"
+      ]
+    },
+    {
+      "id": "orders-06",
+      "role": "finance",
+      "question": "2010-06-01 至 2010-07-01 英国最近四张发票号是什么？",
+      "correct": true,
+      "elapsed_ms": 228.83500000170898,
+      "expected": [
+        "C514216",
+        "C514215",
+        "C514214",
+        "C514213"
+      ]
+    },
+    {
+      "id": "orders-09",
+      "role": "finance",
+      "question": "2010-09-01 至 2010-10-01 英国最近四张发票号是什么？",
+      "correct": true,
+      "elapsed_ms": 83.77610000025015,
+      "expected": [
+        "C524860",
+        "524859",
+        "524858",
+        "524857"
+      ]
+    },
+    {
+      "id": "orders-12",
+      "role": "finance",
+      "question": "2010-12-01 至 2011-01-01 英国最近四张发票号是什么？",
+      "correct": true,
+      "elapsed_ms": 82.03320000029635,
+      "expected": [
+        "539992",
+        "539991",
+        "539990",
+        "539989"
+      ]
+    },
+    {
+      "id": "mixed-amount",
+      "role": "finance",
+      "question": "2011-10-01 的销售额是多少？净销售额按什么币种和公式统计？",
+      "correct": true,
+      "elapsed_ms": 102.21880000608508,
+      "expected": [
+        "0",
+        "retail-sales-policy.txt"
+      ]
+    },
+    {
+      "id": "mixed-interval",
+      "role": "finance",
+      "question": "2011-10-02 的销售额是多少？起始日和结束日是否计入销售区间？",
+      "correct": true,
+      "elapsed_ms": 91.50170000793878,
+      "expected": [
+        "11520.610000",
+        "retail-sales-policy.txt"
+      ]
+    },
+    {
+      "id": "mixed-cancelled",
+      "role": "finance",
+      "question": "2011-10-03 的销售额是多少？取消发票怎样识别？",
+      "correct": true,
+      "elapsed_ms": 106.40030000649858,
+      "expected": [
+        "64081.900000",
+        "retail-sales-policy.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "list": {
+    "kind": "direct_mcp_discovery",
+    "protocol": "2025-11-25",
+    "tools": [
+      {
+        "name": "query_sales",
+        "description": "Net GBP revenue, signed units and distinct invoices from historical UK retail transactions. Finance or admin; at most 750 days.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "from": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Inclusive start date YYYY-MM-DD."
+            },
+            "until": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Exclusive end date YYYY-MM-DD."
+            }
+          },
+          "required": [
+            "from",
+            "until"
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "query_inventory",
+        "description": "Read simulated on-hand stock, reorder point and version for an exact SKU. Warehouse staff are limited to their assigned warehouse; admins may read all.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "warehouse": {
+              "description": "Warehouse number.",
+              "minimum": 1,
+              "maximum": 3,
+              "type": "integer"
+            },
+            "sku": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,31}$",
+              "type": "string",
+              "description": "Exact product SKU."
+            }
+          },
+          "required": [
+            "warehouse",
+            "sku"
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "query_sales_rank",
+        "description": "Rank products by net GBP revenue for a historical range of at most 31 days. Finance or admin; returns up to ten products.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "limit": {
+              "description": "Top N; defaults to 10.",
+              "minimum": 1,
+              "maximum": 10,
+              "type": "integer"
+            },
+            "from": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Inclusive start date YYYY-MM-DD."
+            },
+            "until": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Exclusive end date YYYY-MM-DD."
+            }
+          },
+          "required": [
+            "from",
+            "until"
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "query_orders",
+        "description": "List historical invoices newest first. Finance or admin; at most 31 days per query. Use both fields from next as the cursor for the following page.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "limit": {
+              "description": "Page size; defaults to 10.",
+              "minimum": 1,
+              "maximum": 25,
+              "type": "integer"
+            },
+            "cursorDate": {
+              "maxLength": 29,
+              "type": "string",
+              "description": "Local timestamp returned as next.date (no time zone)."
+            },
+            "from": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Inclusive start date YYYY-MM-DD."
+            },
+            "until": {
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "type": "string",
+              "description": "Exclusive end date YYYY-MM-DD."
+            },
+            "cursorId": {
+              "description": "ID returned as next.id.",
+              "minimum": 1,
+              "maximum": 2147483647,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "until"
+          ]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        }
+      }
+    ]
+  },
+  "inventory": {
+    "kind": "direct_mcp_call",
+    "tool": "query_inventory",
+    "isError": false,
+    "result": {
+      "requestId": "ae34fc87-3de3-4bc6-962c-dbfe8686e145",
+      "data": {
+        "source": "simulation",
+        "warehouse": 1,
+        "sku": "85123A",
+        "rows": [
+          {
+            "sku": "85123A",
+            "warehouse_id": 1,
+            "on_hand": 71,
+            "reorder_point": 20,
+            "version": 14
+          }
+        ]
+      }
+    }
+  },
+  "ranking": {
+    "kind": "direct_mcp_call",
+    "tool": "query_sales_rank",
+    "isError": false,
+    "result": {
+      "requestId": "2ae64c93-7345-4f6c-ab26-e9b2cc07cbe8",
+      "data": {
+        "rows": [
+          {
+            "sku": "23284",
+            "units": 695,
+            "netGbp": 5046.24,
+            "invoices": 51
+          },
+          {
+            "sku": "22423",
+            "units": 391,
+            "netGbp": 4690.08,
+            "invoices": 40
+          },
+          {
+            "sku": "85099B",
+            "units": 2489,
+            "netGbp": 4609.33,
+            "invoices": 53
+          }
+        ],
+        "until": "2011-10-09",
+        "currency": "GBP",
+        "from": "2011-10-01"
+      }
+    }
+  },
+  "orders": {
+    "kind": "direct_mcp_call",
+    "tool": "query_orders",
+    "isError": false,
+    "result": {
+      "requestId": "831d20c5-8be9-45c9-b338-ec15ad488ed5",
+      "data": {
+        "orders": [
+          {
+            "id": 900107,
+            "invoice": "569396",
+            "date": "2011-10-03T17:48:00",
+            "country": "United Kingdom",
+            "cancelled": false
+          },
+          {
+            "id": 900106,
+            "invoice": "C569395",
+            "date": "2011-10-03T17:18:00",
+            "country": "United Kingdom",
+            "cancelled": true
+          },
+          {
+            "id": 900105,
+            "invoice": "569394",
+            "date": "2011-10-03T17:16:00",
+            "country": "United Kingdom",
+            "cancelled": false
+          }
+        ],
+        "next": {
+          "date": "2011-10-03T17:16:00",
+          "id": 900105
+        }
+      }
+    }
+  }
+}

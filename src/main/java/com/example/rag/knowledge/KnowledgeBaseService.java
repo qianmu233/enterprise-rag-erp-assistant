@@ -28,6 +28,20 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class KnowledgeBaseService {
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private com.example.rag.retail.RetailAccess retailAccess;
+
+	private boolean canRead(KnowledgeBaseEntity entity) {
+		return retailAccess == null || retailAccess.canReadKnowledge(
+			entity.getKnowledgeBaseId(), Boolean.TRUE.equals(entity.getIsDefault()));
+	}
+
+	private void requireRead(KnowledgeBaseEntity entity) {
+		if (!canRead(entity)) {
+			throw new org.springframework.web.server.ResponseStatusException(
+				org.springframework.http.HttpStatus.FORBIDDEN, "Knowledge base access denied");
+		}
+	}
 
 	private static final DateTimeFormatter DATE_TIME_FORMATTER =
 		DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -70,6 +84,7 @@ public class KnowledgeBaseService {
 			.ne(KnowledgeBaseEntity::getStatus, "deleted")
 			.orderByDesc(KnowledgeBaseEntity::getIsDefault)
 			.orderByAsc(KnowledgeBaseEntity::getCreatedAt)).stream()
+			.filter(this::canRead)
 			.map(entity -> toItem(entity, documentCounts.getOrDefault(entity.getKnowledgeBaseId(), 0)))
 			.toList();
 	}
@@ -186,6 +201,9 @@ public class KnowledgeBaseService {
 		KnowledgeBaseEntity entity = knowledgeBaseId == null || knowledgeBaseId.isBlank()
 			? resolveDefaultKnowledgeBase(TenantContext.requireEntCode())
 			: requireKnowledgeBase(knowledgeBaseId);
+		if (knowledgeBaseId == null || knowledgeBaseId.isBlank()) {
+			requireRead(entity);
+		}
 		if (!"active".equals(entity.getStatus())) {
 			throw new IllegalStateException("知识库已停用");
 		}
@@ -213,6 +231,7 @@ public class KnowledgeBaseService {
 		if (entity == null) {
 			throw new IllegalStateException("知识库不存在");
 		}
+		requireRead(entity);
 		return entity;
 	}
 

@@ -67,6 +67,12 @@ public class KnowledgeDocumentService {
 	@Transactional(transactionManager = "erpTransactionManager")
 	public DocumentImportRegistration beginImport(String knowledgeBaseId, String documentId,
 			String sourceName, String contentType, long sizeBytes) {
+		return beginImport(knowledgeBaseId, documentId, sourceName, contentType, sizeBytes, null);
+	}
+
+	@Transactional(transactionManager = "erpTransactionManager")
+	public DocumentImportRegistration beginImport(String knowledgeBaseId, String documentId,
+			String sourceName, String contentType, long sizeBytes, String fileChecksum) {
 		String entCode = TenantContext.requireEntCode();
 		KnowledgeBaseEntity knowledgeBase =
 			this.knowledgeBaseService.resolveActiveKnowledgeBaseForUpdate(knowledgeBaseId);
@@ -78,6 +84,23 @@ public class KnowledgeDocumentService {
 			entCode, knowledgeBase.getKnowledgeBaseId(), documentId, normalizedSource);
 		List<KnowledgeDocumentEntity> versions = this.knowledgeDocumentMapper.selectVersionsForUpdate(
 			entCode, knowledgeBase.getKnowledgeBaseId(), stableDocumentId);
+		if (fileChecksum != null) {
+			for (var version : versions) {
+				if (!fileChecksum.equals(version.getChecksumSha256()) || !normalizedSource.equals(version.getSourceName())) {
+					continue;
+				}
+				if ("ready".equals(version.getStatus())
+						&& EmbeddingModelMetadata.CURRENT_MODEL_ID.equals(version.getEmbeddingModel())) {
+					return new DocumentImportRegistration(stableDocumentId, knowledgeBase.getKnowledgeBaseId(),
+						normalizedSource, version.getVersion(), version.getChunkCount());
+				}
+				if ("processing".equals(version.getStatus()) && version.getCreatedAt() != null
+						&& version.getCreatedAt().isAfter(LocalDateTime.now(java.time.ZoneOffset.UTC).minusMinutes(15))) {
+					throw new org.springframework.web.server.ResponseStatusException(
+						org.springframework.http.HttpStatus.CONFLICT, "相同文档正在导入");
+				}
+			}
+		}
 		int nextVersion = versions.stream()
 			.map(KnowledgeDocumentEntity::getVersion)
 			.filter(value -> value != null)
@@ -90,6 +113,7 @@ public class KnowledgeDocumentService {
 		entity.setSourceName(normalizedSource);
 		entity.setContentType(normalizeContentType(contentType));
 		entity.setSizeBytes(sizeBytes);
+		entity.setChecksumSha256(fileChecksum);
 		entity.setVersion(nextVersion);
 		entity.setStatus("processing");
 		entity.setChunkCount(0);

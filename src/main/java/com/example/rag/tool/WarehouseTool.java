@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
  * 继承 {@link BaseTool}，所有查询自动带上 ent_code 租户隔离条件。
  */
 @Component
+@org.springframework.context.annotation.Profile("!retail")
 public class WarehouseTool extends BaseTool {
 
 	public WarehouseTool(@Qualifier("erpJdbcTemplate") JdbcTemplate erpJdbcTemplate) {

@@ -193,7 +193,15 @@ public class DocumentLoaderService implements AutoCloseable {
 	 */
 	private List<Document> splitAndValidate(List<Document> documents) {
 		validateExtractedTextSize(documents);
-		List<Document> initialChunks = this.splitter.transform(documents);
+		List<Document> initialChunks;
+		try {
+			initialChunks = this.splitter.transform(documents);
+		}
+		catch (IllegalArgumentException ex) {
+			// The GPT token splitter can misalign offsets after decoding multilingual text.
+			// Continue with the same embedding-token and chunk-count checks on the source text.
+			initialChunks = documents;
+		}
 		if (initialChunks.isEmpty()) {
 			// 完整短文档不足分片器的最小长度时仍应入库，后续继续校验真实 token 上限。
 			initialChunks = documents.stream()

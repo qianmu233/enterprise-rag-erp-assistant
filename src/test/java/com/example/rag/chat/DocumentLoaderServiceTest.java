@@ -37,6 +37,28 @@ import static org.mockito.Mockito.verify;
  */
 class DocumentLoaderServiceTest {
 
+	@Test
+	void ingestsChinesePolicyWhenInitialTokenOffsetsAreMisaligned() {
+		var store = org.mockito.Mockito.mock(org.springframework.ai.vectorstore.VectorStore.class);
+		TenantContext.setEntCode("ENT001");
+		try (var loader = new DocumentLoaderService(store)) {
+			String text = """
+				零售库存预警（演示制度）
+
+				库存预警条件为可用库存严格小于补货阈值，等于阈值不触发预警。库存可用数量不得低于零。
+				仓库人员仅可查询和维护自己获授权的仓库。对库存的调整需携带当前版本号。数据库拒绝过期版本，操作员应刷新并确认数量后重新提交。
+				库存、供应商、采购订单和仓库均为仿真记录。仿真采购数量根据阈值缺口生成，不能推断真实供应商或采购价格。
+				""";
+			var metadata = new com.example.rag.knowledge.dto.ManagedDocumentMetadata(
+				"ENT001", "kb-1", "doc-1", 1, "policy.txt");
+			var result = loader.loadManagedText(text, metadata);
+			org.assertj.core.api.Assertions.assertThat(result.chunkCount()).isPositive();
+		}
+		finally {
+			TenantContext.clear();
+		}
+	}
+
 	/**
 	 * 验证超过历史 200 个 chunk 上限的文档不会产生超大尾块。
 	 */

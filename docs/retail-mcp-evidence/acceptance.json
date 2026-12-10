@@ -1,0 +1,125 @@
+{
+  "checks": [
+    "full dataset is available",
+    "missing credentials rejected",
+    "incorrect credentials rejected",
+    "browser Origin rejected",
+    "unexpected Host rejected",
+    "oversized JSON rejected",
+    "starter default endpoint denied",
+    "optional GET stream receives method-not-allowed",
+    "ordinary BAT has MCP disabled",
+    "server request ID correlates HTTP and tool output",
+    "official dispatcher rejected SDK_REJECTED",
+    "official dispatcher rejected UNKNOWN_TOOL",
+    "official SDK initialized and negotiated protocol",
+    "discovery exposes exactly four read-only tools",
+    "query_sales returned structured business data",
+    "sales matches REST and independent transaction-line SQL",
+    "query_sales returned structured business data",
+    "valid date range without transactions returns numeric zero",
+    "query_sales_rank returned structured business data",
+    "query_sales_rank returned structured business data",
+    "rank, Top-N order and precise amounts match REST and MySQL",
+    "Top-N shares the authorized Redis rank cache",
+    "query_orders returned structured business data",
+    "query_orders returned structured business data",
+    "order cursor pages match existing REST and independently sorted SQL",
+    "query_sales rejected SDK_REJECTED without business data",
+    "query_sales rejected SDK_REJECTED without business data",
+    "query_sales rejected SDK_REJECTED without business data",
+    "query_sales rejected INVALID_ARGUMENT without business data",
+    "query_sales rejected INVALID_ARGUMENT without business data",
+    "query_sales rejected INVALID_ARGUMENT without business data",
+    "query_sales_rank rejected SDK_REJECTED without business data",
+    "query_sales_rank rejected INVALID_ARGUMENT without business data",
+    "query_orders rejected INVALID_ARGUMENT without business data",
+    "query_orders rejected SDK_REJECTED without business data",
+    "query_orders rejected INVALID_ARGUMENT without business data",
+    "query_inventory rejected SDK_REJECTED without business data",
+    "query_inventory rejected SDK_REJECTED without business data",
+    "unregistered tool is rejected by the official dispatcher",
+    "query_sales_rank returned structured business data",
+    "real Redis outage falls back to the same MySQL-ranked output",
+    "query_sales_rank returned structured business data",
+    "dedicated Redis restored with matching ranked output",
+    "query_inventory returned structured business data",
+    "simulated inventory matches REST and MySQL",
+    "query_inventory rejected WAREHOUSE_OUT_OF_SCOPE without business data",
+    "query_sales rejected FORBIDDEN without business data",
+    "query_sales rejected FORBIDDEN without business data",
+    "query_sales_rank rejected FORBIDDEN without business data",
+    "query_orders rejected FORBIDDEN without business data",
+    "query_inventory rejected FORBIDDEN without business data",
+    "denied employee cannot read a warmed ranking",
+    "query_inventory returned structured business data",
+    "admin can query warehouse two",
+    "caller-supplied identity headers cannot grant finance permissions",
+    "audit rows match request IDs, tools, statuses, duration and reason for all sampled calls"
+  ],
+  "failure": null,
+  "dataset": {
+    "id": "uci-v1-full-572e36277c2390fb",
+    "profile": "full",
+    "raw_rows": 1067371,
+    "line_rows": 1033036
+  },
+  "mysql": "8.0.46",
+  "protocol": "2025-11-25",
+  "sales": {
+    "netUnits": 32936,
+    "invoices": 127,
+    "currency": "GBP",
+    "from": "2011-10-01",
+    "until": "2011-10-04",
+    "netSales": 75602.51
+  },
+  "cache_hot": {
+    "before": {
+      "hits": 0,
+      "misses": 0,
+      "failures": 0
+    },
+    "after": {
+      "hits": 1,
+      "misses": 1,
+      "failures": 0
+    }
+  },
+  "ranking_first": {
+    "sku": "23284",
+    "units": 695,
+    "netGbp": 5046.24,
+    "invoices": 51
+  },
+  "cache_outage": {
+    "before": {
+      "hits": 2,
+      "misses": 1,
+      "failures": 0
+    },
+    "during": {
+      "hits": 2,
+      "misses": 1,
+      "failures": 1
+    },
+    "restored": true
+  },
+  "inventory": {
+    "source": "simulation",
+    "warehouse": 1,
+    "sku": "85123A",
+    "rows": [
+      {
+        "sku": "85123A",
+        "warehouse_id": 1,
+        "on_hand": 71,
+        "reorder_point": 20,
+        "version": 14
+      }
+    ]
+  },
+  "audit_rows_checked": 24,
+  "passed": 56,
+  "failed": 0
+}

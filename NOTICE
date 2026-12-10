@@ -8,14 +8,15 @@ Existing source attribution and bundled vendor LICENSE/NOTICE files are retained
 
 Downstream changes include optional Java/Python model gateway integration,
 answer sanitization and refusal-statistics refinements, direct-model protocol
-configuration/tests, diagnostic tooling and documentation. Existing ERP business
-tools, core RAG and Spring AI framework capabilities are not claimed as original
-downstream implementations. See README.md and docs/publication-sync.md.
+configuration/tests, diagnostic tooling, the retail data import and APIs,
+retail authorization and caching, hybrid retrieval and retail evaluation.
+The upstream ERP tools, core RAG and Spring AI framework remain attributed
+to their respective projects. See docs/retail-release.md.
 
-Bundled embedding model:
+Runtime embedding model (downloaded from its fixed upstream revision):
 sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (Apache-2.0),
 revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42.
-Model provenance, LFS identity and third-party licenses are documented in
+Model provenance, checksums and third-party licenses are documented in
 src/main/resources/models/embedding/MODEL.md and docs/third-party-resources.md.
 
 Independent safe snapshot (2026-10-26):

@@ -30,6 +30,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ToolRegistryService {
+	@org.springframework.beans.factory.annotation.Value("#{environment.acceptsProfiles('retail')}")
+	private boolean retailMode;
 
 	private static final Logger log = LoggerFactory.getLogger(ToolRegistryService.class);
 
@@ -117,7 +119,7 @@ public class ToolRegistryService {
 		for (ToolCallback callback : codeCallbacks) {
 			loadedNames.add(callback.getToolDefinition().name());
 		}
-		for (LlmToolEntity tool : llmToolMapper.selectActiveTools()) {
+		for (LlmToolEntity tool : retailMode ? List.<LlmToolEntity>of() : llmToolMapper.selectActiveTools()) {
 			try {
 				sqlToolValidator.validateTool(tool);
 				ToolCallback callback = databaseToolCallbackFactory.create(tool);

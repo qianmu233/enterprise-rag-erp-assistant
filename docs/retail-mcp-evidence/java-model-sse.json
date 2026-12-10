@@ -1,0 +1,130 @@
+{
+  "model": "deepseek-chat",
+  "cases": [
+    {
+      "case": "knowledge",
+      "success": true,
+      "error": null,
+      "elapsed_ms": 1653.2060000026831,
+      "correct": true,
+      "expected_source_cited": true,
+      "refused": false,
+      "answer": "净销售额采用的币种是英镑（GBP）[1]。",
+      "tool_outcomes": []
+    },
+    {
+      "case": "business",
+      "success": true,
+      "error": null,
+      "elapsed_ms": 2072.699800002738,
+      "correct": true,
+      "expected_source_cited": false,
+      "refused": false,
+      "answer": "查询区间 2011-10-01 至 2011-10-04（不含结束日），净销售额 75602.51 GBP，净销量 32936，发票数 127。",
+      "tool_outcomes": [
+        [
+          "retail_sales_totals",
+          "success",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "mixed",
+      "success": true,
+      "error": null,
+      "elapsed_ms": 3128.180200001225,
+      "correct": true,
+      "expected_source_cited": true,
+      "refused": false,
+      "answer": "查询区间 2011-10-01 至 2011-10-04（不含结束日），净销售额 75602.51 GBP，净销量 32936，发票数 127。\n\n制度摘录 [1] 零售销售统计口径（演示制度） 净销售额为选定日期区间内所有有效去重交易明细的数量乘以单价之和，货币为英镑 GBP。负数数量和数据源中的带符号调整保留在净销售额中。 净销量为交易明细的数量之和。订单数是选定日期区间内至少存在一条有效明细的\n\n制度摘录 [2] 不同发票数，包含取消发票。发票号以 C 开头时标记为取消。 采用半开日期区间。起始日包含，结束日不包含。工作簿记录的是商家本地日期和时间。 Online Retail II 反映 2009 年至 2011 年的历史零售交易。采购、仓库及库存是独立仿真，无法用于解释历史",
+      "tool_outcomes": [
+        [
+          "retail_sales_totals",
+          "success",
+          1
+        ]
+      ]
+    }
+  ],
+  "sales_reference_gbp": "75602.51",
+  "stream": {
+    "correct": true,
+    "elapsed_ms": 2131.6425999975763,
+    "events": [
+      {
+        "event": "delta",
+        "data": {
+          "text": "查询区间 2011-10-01 至 2011-10-04（不含结束日），净销售额 75602.51 GBP，净销量 32936，发票数 127。"
+        }
+      },
+      {
+        "event": "chart",
+        "data": {
+          "chart": {
+            "schemaVersion": "1.0",
+            "chartId": "a9053504-3c43-43eb-9ea4-668f6b3f8fff",
+            "type": "gauge",
+            "title": "查询区间净销售额",
+            "subtitle": null,
+            "dataset": {
+              "dimensions": [
+                {
+                  "key": "currency",
+                  "label": "类别",
+                  "dataType": "string",
+                  "unit": null
+                },
+                {
+                  "key": "net_gbp",
+                  "label": "数值",
+                  "dataType": "number",
+                  "unit": null
+                }
+              ],
+              "rows": [
+                {
+                  "currency": "GBP",
+                  "net_gbp": 75602.51
+                }
+              ]
+            },
+            "encoding": {
+              "name": [
+                "currency"
+              ],
+              "value": [
+                "net_gbp"
+              ]
+            },
+            "options": {
+              "orientation": null,
+              "stacked": null,
+              "smooth": null,
+              "step": null,
+              "binCount": null,
+              "min": 0.0,
+              "max": 83162.761,
+              "unit": null,
+              "sort": null,
+              "showLabel": null
+            },
+            "source": {
+              "toolNames": [
+                "retail_sales_totals"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "conversationId": "341b8115-668f-4309-8dfd-1eaf8fc50372",
+          "status": "success",
+          "knowledgeBaseId": null
+        }
+      }
+    ]
+  }
+}

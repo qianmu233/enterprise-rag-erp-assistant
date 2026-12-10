@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.0
+    ports: ["127.0.0.1:${RETAIL_MYSQL_PORT:-23306}:3306"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ERP_DB_PASSWORD:?Set ERP_DB_PASSWORD}
+      MYSQL_DATABASE: erp
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --local-infile=1
+    volumes: [mysql:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  pgvector:
+    image: pgvector/pgvector:pg16
+    ports: ["127.0.0.1:${RETAIL_PG_PORT:-25432}:5432"]
+    environment:
+      POSTGRES_DB: rag_demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [pgvector:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "rag_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:${RETAIL_REDIS_PORT:-26379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql:
+  pgvector:

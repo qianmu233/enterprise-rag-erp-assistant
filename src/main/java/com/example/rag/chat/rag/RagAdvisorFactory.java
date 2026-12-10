@@ -29,6 +29,15 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class RagAdvisorFactory {
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private PgHybridSearch hybridSearch;
+
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private com.example.rag.retail.RetailTelemetry telemetry;
+
+	private <T> T measure(String stage, java.util.function.Supplier<T> call) {
+		return telemetry == null ? call.get() : telemetry.measure(stage, call);
+	}
 
 	/** 单次受管检索允许的最大候选与最终返回数量。 */
 	private static final int MAX_OVERSAMPLED_TOP_K = 24;
@@ -116,8 +125,15 @@ public class RagAdvisorFactory {
 				.history(query.history())
 				.context(query.context())
 				.build();
-			return this.eligibilityFilter.filter(knowledgeBase.getKnowledgeBaseId(),
-				rawRetriever.retrieve(originalQuery), topK);
+
+			var vectors = measure("rag.vector", () -> rawRetriever.retrieve(originalQuery));
+			var candidates = vectors;
+			if (hybridSearch != null) {
+				candidates = measure("rag.keyword.fusion", () -> hybridSearch.fuse(vectors, retrievalQuery, entCode,
+					knowledgeBase.getKnowledgeBaseId(), matchedSource, oversampledTopK));
+			}
+			var ranked = candidates;
+			return measure("rag.eligibility", () -> this.eligibilityFilter.filter(knowledgeBase.getKnowledgeBaseId(), ranked, topK));
 		};
 		RetrievalAugmentationAdvisor advisor = RetrievalAugmentationAdvisor.builder()
 			.documentRetriever(eligibleRetriever)

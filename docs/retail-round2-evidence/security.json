@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "check": "authorized finance ranking",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "check": "employee cannot read a warmed finance key",
+      "expected": "403",
+      "actual": "403",
+      "passed": true
+    },
+    {
+      "check": "warehouse cannot read a warmed finance key",
+      "expected": "403",
+      "actual": "403",
+      "passed": true
+    },
+    {
+      "check": "no Redis access on denied analytics incl. mismatched identity headers",
+      "expected": {
+        "hits": 1,
+        "misses": 1,
+        "failures": 0
+      },
+      "actual": {
+        "hits": 1,
+        "misses": 1,
+        "failures": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "request missing an exclusive upper date",
+      "expected": "400",
+      "actual": "400",
+      "passed": true
+    },
+    {
+      "check": "before-after dates rejected",
+      "expected": "400",
+      "actual": "400",
+      "passed": true
+    },
+    {
+      "check": "admin telemetry hidden from employees",
+      "expected": "403",
+      "actual": "403",
+      "passed": true
+    },
+    {
+      "check": "request ID",
+      "expected": "nonempty X-Request-ID",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "check": "restricted library SSE as employee",
+      "expected": "403 before streaming, no events",
+      "actual": {
+        "status": 403,
+        "events": []
+      },
+      "passed": true
+    },
+    {
+      "check": "restricted library SSE as warehouse",
+      "expected": "403 before streaming, no events",
+      "actual": {
+        "status": 403,
+        "events": []
+      },
+      "passed": true
+    }
+  ],
+  "finance_row_count": 10,
+  "employee_cache_unchanged": true
+}

@@ -67,13 +67,26 @@ public class KnowledgeDocumentIngestionService {
 	public KnowledgeVO.KnowledgeDocumentImportResponse importFile(String knowledgeBaseId,
 			String documentId, InputStream inputStream, String sourceName,
 			String contentType, long sizeBytes) {
+		return importFile(knowledgeBaseId, documentId, inputStream, sourceName, contentType, sizeBytes, null);
+	}
+
+	public KnowledgeVO.KnowledgeDocumentImportResponse importFile(String knowledgeBaseId,
+			String documentId, InputStream inputStream, String sourceName, String contentType,
+			long sizeBytes, String fileChecksum) {
 		if (inputStream == null || sizeBytes == 0) {
 			throw new IllegalArgumentException("上传文件不能为空");
 		}
 		// 在登记 processing 版本前完成格式校验，避免非法文件产生导入记录。
 		validateSupportedFileFormat(sourceName);
-		DocumentImportRegistration registration = this.knowledgeDocumentService.beginImport(
-			knowledgeBaseId, documentId, sourceName, contentType, sizeBytes);
+		DocumentImportRegistration registration = fileChecksum == null
+			? this.knowledgeDocumentService.beginImport(knowledgeBaseId, documentId, sourceName, contentType, sizeBytes)
+			: this.knowledgeDocumentService.beginImport(
+				knowledgeBaseId, documentId, sourceName, contentType, sizeBytes, fileChecksum);
+		if (registration.existingChunkCount() != null) {
+			return new KnowledgeVO.KnowledgeDocumentImportResponse(registration.documentId(),
+				registration.knowledgeBaseId(), registration.sourceName(), registration.version(),
+				"ready", registration.existingChunkCount());
+		}
 		ManagedDocumentMetadata metadata = toMetadata(registration);
 		ManagedDocumentLoadResult loadResult;
 		try {
@@ -84,7 +97,7 @@ public class KnowledgeDocumentIngestionService {
 		}
 		try {
 			DocumentPromotionResult promotion = this.knowledgeDocumentService.markReady(
-				registration, loadResult.chunkCount(), loadResult.checksumSha256());
+				registration, loadResult.chunkCount(), fileChecksum == null ? loadResult.checksumSha256() : fileChecksum);
 			cleanupSupersededVersions(metadata, promotion.supersededVersions());
 			return toImportResponse(registration, promotion);
 		}

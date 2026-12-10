@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业知识库与 ERP</title>
+  <link rel="stylesheet" href="/retail.css">
+  <script src="/retail.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><a href="/retail.html" class="brand">企业知识库与 ERP</a><p id="identity">登录后查看你的数据权限</p></div>
+      <button id="logout" type="button" hidden>退出</button>
+    </header>
+
+    <form id="signin" class="card">
+      <h1>登录零售工作台</h1>
+      <label>账号 <input name="username" required autocomplete="username"></label>
+      <label>密码 <input name="password" type="password" required autocomplete="current-password"></label>
+      <button>登录</button>
+    </form>
+
+    <div id="workbench" hidden>
+      <section class="card">
+        <h1>Online Retail II</h1>
+        <p id="provenance"></p>
+        <dl id="scale" class="metrics"></dl>
+        <p id="cache-stats" hidden></p>
+      </section>
+
+      <div class="columns">
+        <section class="card">
+          <h2>业务数据</h2>
+          <form id="business">
+            <label>查询类型
+              <select name="kind">
+                <option value="product">商品详情</option>
+                <option value="sales">净销售额与每日趋势</option>
+                <option value="sku-sales">商品销售统计</option>
+                <option value="sales-ranking">销售额前十商品</option>
+                <option value="orders">销售订单</option>
+                <option value="inventory">库存预警（仿真）</option>
+                <option value="purchases">采购订单（仿真）</option>
+              </select>
+            </label>
+            <div id="product-fields"><label>商品编码 <input name="sku" value="85123A"></label></div>
+            <div id="date-fields" hidden>
+              <label>起始日 <input type="date" name="from" value="2011-10-01"></label>
+              <label>结束日（不含） <input type="date" name="until" value="2011-11-01"></label>
+            </div>
+            <div id="warehouse-fields" hidden>
+              <label>仓库编号 <input type="number" name="warehouse" min="1" max="3" value="1"></label>
+            </div>
+            <div class="actions"><button>查询</button><button id="next" type="button" hidden>下一页</button></div>
+          </form>
+          <output id="business-result" aria-live="polite"></output>
+        </section>
+
+        <section class="card">
+          <h2>知识库问答</h2>
+          <form id="chat">
+            <label>模式
+              <select name="mode">
+                <option value="knowledge">知识问答</option>
+                <option value="auto">知识 + 业务查询</option>
+                <option value="data">业务问答</option>
+              </select>
+            </label>
+            <label>知识库 <select name="knowledgeBaseId"></select></label>
+            <label>问题 <textarea name="question" maxlength="1000" required rows="3"></textarea></label>
+            <div class="actions">
+              <button value="ask">提交给模型</button>
+              <button value="search">只检索资料</button>
+            </div>
+          </form>
+          <output id="answer" aria-live="polite"></output>
+          <ol id="citations"></ol>
+        </section>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

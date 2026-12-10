@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
  * SQL 中的表名和字段名需要根据实际 ERP 表结构修改。
  */
 @Component
+@org.springframework.context.annotation.Profile("!retail")
 public class SalesTool extends BaseTool {
 
 	public SalesTool(@Qualifier("erpJdbcTemplate") JdbcTemplate erpJdbcTemplate) {

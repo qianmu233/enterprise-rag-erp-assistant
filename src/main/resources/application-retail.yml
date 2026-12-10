@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: ${RETAIL_HTTP_PORT:28080}
+spring:
+  ai:
+    retry:
+      max-attempts: 1
+  datasource:
+    erp:
+      url: jdbc:mysql://127.0.0.1:${RETAIL_MYSQL_PORT:23306}/erp?sslMode=DISABLED&connectionTimeZone=UTC&allowPublicKeyRetrieval=true
+      hikari:
+        maximum-pool-size: 16
+        minimum-idle: 2
+        connection-timeout: 3000
+    pgvector:
+      url: jdbc:postgresql://127.0.0.1:${RETAIL_PG_PORT:25432}/rag_demo
+app:
+  retail:
+    mcp-enabled: ${RETAIL_MCP_ENABLED:false}
+    tenant: ENT001
+    dataset-profile: ${RETAIL_DATASET_PROFILE:full}
+    redis-uri: ${RETAIL_REDIS_URI:redis://127.0.0.1:26379}
+    hybrid-search: ${RETAIL_HYBRID_SEARCH:true}
+    cache-enabled: ${RETAIL_CACHE_ENABLED:true}
+    cache-mode: ${RETAIL_CACHE_MODE:optimized}
+    cache-product: ${RETAIL_CACHE_PRODUCT:false}
+    cache-sku-sales: ${RETAIL_CACHE_SKU_SALES:false}
+    cache-namespace: ${RETAIL_CACHE_NAMESPACE:retail}

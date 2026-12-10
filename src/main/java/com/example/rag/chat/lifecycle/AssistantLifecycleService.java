@@ -42,6 +42,19 @@ import reactor.core.scheduler.Schedulers;
  */
 @Service
 public class AssistantLifecycleService {
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private com.example.rag.retail.RetailTelemetry retailTelemetry;
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private com.example.rag.retail.RetailFactRenderer retailFacts;
+
+	private boolean rendersRetailFacts(String mode) {
+		return retailFacts != null && retailFacts.applies(mode);
+	}
+
+	private String renderRetailFacts(String question, String mode, String traceId, String entCode,
+			String conversationId, List<Document> documents) {
+		return retailFacts.render(mode, question, toolResultRecorder.getResults(traceId, entCode, conversationId), documents);
+	}
 
 	private static final Logger log = LoggerFactory.getLogger(AssistantLifecycleService.class);
 
@@ -176,12 +189,18 @@ public class AssistantLifecycleService {
 	public ChatAnswerResult finishNonStreaming(String question, String conversationId, String mode,
 			String modelId, String modelName, ChatResponse response, long durationMs, String traceId,
 			RagRequestContext ragContext) {
-		String content = this.answerSanitizer.sanitize(this.extractContent(response));
+		String content = rendersRetailFacts(mode)
+			? renderRetailFacts(question, mode, traceId, TenantContext.requireEntCode(), conversationId,
+				ragContext == null ? List.of() : this.ragAnswerService.extractEvidence(response))
+			: this.answerSanitizer.sanitize(this.extractContent(response));
 		RagAnswerResult ragResult = ragContext == null ? null
 			: this.ragAnswerService.complete(content, response, ragContext);
 		ChatResponse selectionResponse = this.chartSelectionService.ensureChart(
 			question, content, modelId, modelName, traceId, conversationId, mode);
 		int[] tokens = this.mergeTokenUsage(response, selectionResponse);
+		if (retailTelemetry != null) {
+			retailTelemetry.modelTurn(durationMs, tokens);
+		}
 		String toolCalls = this.toolCallRecorder.getToolCallsJson(traceId);
 		int toolCallsCount = this.toolCallRecorder.getToolCallCount(traceId);
 		ChartVO.ChartSpec chart = this.resolveChart(
@@ -249,7 +268,7 @@ public class AssistantLifecycleService {
 					? result.getOutput().getText() : null;
 			})
 			.map(streamSession::accept)
-			.filter(text -> !text.isEmpty())
+			.filter(text -> !text.isEmpty() && !rendersRetailFacts(mode))
 			.publishOn(Schedulers.boundedElastic())
 			.map(text -> new ChatStreamFrame("delta", new ChatVO.StreamDelta(text)));
 
@@ -460,14 +479,21 @@ public class AssistantLifecycleService {
 			AssistantAnswerSanitizer.StreamCompletion streamCompletion = streamSession.finish();
 			boolean cancelled = signal == SignalType.CANCEL;
 			boolean failed = signal == SignalType.ON_ERROR;
+			boolean retail = rendersRetailFacts(mode);
+			String content = retail
+				? (failed || cancelled ? "" : renderRetailFacts(question, mode, traceId, entCode, conversationId, ragDocumentsRef.get()))
+				: streamCompletion.content();
 			RagAnswerResult ragResult = failed || cancelled || ragContext == null ? null
 				: this.ragAnswerService.completeFromDocuments(
-					streamCompletion.content(), ragDocumentsRef.get(), ragContext);
+					content, ragDocumentsRef.get(), ragContext);
 			ChatResponse selectionResponse = failed || cancelled ? null
-				: this.chartSelectionService.ensureChart(question, streamCompletion.content(),
+				: this.chartSelectionService.ensureChart(question, content,
 					modelId, modelName, traceId, conversationId, mode);
 			int[] tokens = this.mergeTokenUsage(usageRef.get(), selectionResponse);
 			int durationMs = (int) (System.currentTimeMillis() - startTime);
+			if (retailTelemetry != null) {
+				retailTelemetry.modelTurn(durationMs, tokens);
+			}
 			String toolCalls = this.toolCallRecorder.getToolCallsJson(traceId);
 			int toolCallsCount = this.toolCallRecorder.getToolCallCount(traceId);
 			String status = cancelled ? "cancelled" : failed ? "error" : "success";
@@ -475,7 +501,7 @@ public class AssistantLifecycleService {
 			ChartVO.ChartSpec chart = failed || cancelled ? null
 				: this.resolveChart(traceId, entCode, conversationId);
 			SavedAssistantMessage savedAssistant = this.saveAssistantWithChartFallback(
-				conversationId, streamCompletion.content(), mode, modelName, tokens,
+				conversationId, content, mode, modelName, tokens,
 				toolCalls, toolCallsCount, durationMs, status, errorMessage, chart, traceId, ragResult);
 			// 成功、异常和取消都按已观测用量执行同一条最多一次的结算路径。
 			if (tokens[2] > 0) {
@@ -495,9 +521,9 @@ public class AssistantLifecycleService {
 				return List.of();
 			}
 			List<ChatStreamFrame> frames = new ArrayList<>();
-			if (!streamCompletion.pendingDelta().isEmpty()) {
-				frames.add(new ChatStreamFrame(
-					"delta", new ChatVO.StreamDelta(streamCompletion.pendingDelta())));
+			String pending = retail ? content : streamCompletion.pendingDelta();
+			if (!pending.isEmpty()) {
+				frames.add(new ChatStreamFrame("delta", new ChatVO.StreamDelta(pending)));
 			}
 			if (ragResult != null && !ragResult.citations().isEmpty()) {
 				frames.add(new ChatStreamFrame("citations",

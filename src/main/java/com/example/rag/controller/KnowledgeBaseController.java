@@ -25,6 +25,30 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/knowledge-bases")
 public class KnowledgeBaseController {
+	private KnowledgeVO.KnowledgeDocumentImportResponse importUpload(String baseId, String documentId,
+			MultipartFile file) throws IOException {
+		String checksum = null;
+		if (retailMode && !file.isEmpty()) {
+			try (var bytes = new java.security.DigestInputStream(file.getInputStream(),
+					java.security.MessageDigest.getInstance("SHA-256"))) {
+				bytes.transferTo(java.io.OutputStream.nullOutputStream());
+				checksum = java.util.HexFormat.of().formatHex(bytes.getMessageDigest().digest());
+			}
+			catch (java.security.NoSuchAlgorithmException ex) {
+				throw new IllegalStateException("SHA-256 unavailable", ex);
+			}
+		}
+		try (var content = file.getInputStream()) {
+			return checksum == null
+				? ingestionService.importFile(baseId, documentId, content, file.getOriginalFilename(),
+					file.getContentType(), file.getSize())
+				: ingestionService.importFile(baseId, documentId, content, file.getOriginalFilename(),
+					file.getContentType(), file.getSize(), checksum);
+		}
+	}
+
+	@org.springframework.beans.factory.annotation.Value("#{environment.acceptsProfiles('retail')}")
+	private boolean retailMode;
 
 	private final KnowledgeBaseService knowledgeBaseService;
 
@@ -121,8 +145,7 @@ public class KnowledgeBaseController {
 	@PostMapping("/{knowledgeBaseId}/documents")
 	public RespVO<KnowledgeVO.KnowledgeDocumentImportResponse> uploadDocument(
 			@PathVariable String knowledgeBaseId, @RequestParam("file") MultipartFile file) throws IOException {
-		return RespVO.success(this.ingestionService.importFile(knowledgeBaseId, null,
-			file.getInputStream(), file.getOriginalFilename(), file.getContentType(), file.getSize()));
+		return RespVO.success(importUpload(knowledgeBaseId, null, file));
 	}
 
 	/**
@@ -138,8 +161,7 @@ public class KnowledgeBaseController {
 	public RespVO<KnowledgeVO.KnowledgeDocumentImportResponse> replaceDocument(
 			@PathVariable String knowledgeBaseId, @PathVariable String documentId,
 			@RequestParam("file") MultipartFile file) throws IOException {
-		return RespVO.success(this.ingestionService.importFile(knowledgeBaseId, documentId,
-			file.getInputStream(), file.getOriginalFilename(), file.getContentType(), file.getSize()));
+		return RespVO.success(importUpload(knowledgeBaseId, documentId, file));
 	}
 
 	/**

@@ -9,5 +9,8 @@ package com.example.rag.knowledge.dto;
  * @param version        新版本号
  */
 public record DocumentImportRegistration(String documentId, String knowledgeBaseId,
-		String sourceName, int version) {
+		String sourceName, int version, Integer existingChunkCount) {
+	public DocumentImportRegistration(String documentId, String knowledgeBaseId, String sourceName, int version) {
+		this(documentId, knowledgeBaseId, sourceName, version, null);
+	}
 }

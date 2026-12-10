@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ToolCallLogService {
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	private com.example.rag.retail.RetailTelemetry retailTelemetry;
 
 	/** Tool 调用流水 Mapper。 */
 	private final ToolCallLogMapper toolCallLogMapper;
@@ -31,6 +33,9 @@ public class ToolCallLogService {
 	 */
 	public void save(ToolCallLogEntity entity) {
 		toolCallLogMapper.insert(entity);
+		if (retailTelemetry != null && entity.getDurationMs() != null) {
+			retailTelemetry.toolDuration("success".equals(entity.getStatus()), entity.getDurationMs());
+		}
 	}
 
 	/**

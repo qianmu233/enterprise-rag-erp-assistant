@@ -44,6 +44,23 @@ spring:
       max-request-size: 550MB
 
   ai:
+    mcp:
+      server:
+        enabled: ${app.retail.mcp-enabled:false}
+        name: enterprise-retail-erp
+        version: 1.0.0
+        protocol: STATELESS
+        type: SYNC
+        tool-callback-converter: false
+        annotation-scanner:
+          enabled: false
+        capabilities:
+          resource: false
+          prompt: false
+          completion: false
+        streamable-http:
+          mcp-endpoint: /api/retail/mcp
+
     # Spring AI 2.x 多个 embedding starter 同时存在时，显式选择本地 transformers，避免 PgVector 注入远程 OpenAI EmbeddingModel。
     model:
       embedding: transformers

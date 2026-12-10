@@ -1,0 +1,306 @@
+openapi: 3.0.3
+info:
+  title: Enterprise Retail ERP API
+  version: 1.0.0
+  description: Local retail profile. Business date intervals are inclusive at from and exclusive at until.
+security:
+  - basicAuth: []
+paths:
+  /api/retail/me:
+    get:
+      summary: Current authenticated actor
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/dataset:
+    get:
+      summary: Dataset provenance and counts
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/products:
+    get:
+      summary: Product catalog by SKU cursor
+      parameters:
+        - {$ref: '#/components/parameters/header'}
+        - {name: after, in: query, schema: {type: string}}
+        - {$ref: '#/components/parameters/limit'}
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/products/{sku}:
+    get:
+      summary: Product detail
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/sku'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+    put:
+      summary: Rename a product with its current version
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/sku'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {name: {type: string}, version: {type: integer}}
+      responses:
+        '204': {$ref: '#/components/responses/Committed'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/retail/orders:
+    get:
+      summary: Orders by date and descending cursor
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/from'}, {$ref: '#/components/parameters/until'}, {$ref: '#/components/parameters/country'}, {$ref: '#/components/parameters/cursorDate'}, {$ref: '#/components/parameters/cursorId'}, {$ref: '#/components/parameters/limit'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/orders/{id}/lines:
+    get:
+      summary: Order lines by source-row cursor
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/id'}, {$ref: '#/components/parameters/after'}, {$ref: '#/components/parameters/limit'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/sales/products:
+    get:
+      summary: Query one SKU or the ten leading SKUs by net sales
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/from'}, {$ref: '#/components/parameters/until'}, {$ref: '#/components/parameters/skuQuery'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/admin/performance:
+    get:
+      summary: Administrator-only process and cache-stage timing snapshot
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/sales:
+    get:
+      summary: Net sales in GBP and daily aggregates
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/from'}, {$ref: '#/components/parameters/until'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/evidence/sales:
+    get:
+      summary: SQL facts plus authorized RAG sources
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/from'}, {$ref: '#/components/parameters/until'}, {$ref: '#/components/parameters/question'}, {$ref: '#/components/parameters/knowledgeBaseId'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/inventory:
+    get:
+      summary: Simulated inventory and alerts
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/warehouseQuery'}, {$ref: '#/components/parameters/skuQuery'}, {$ref: '#/components/parameters/low'}, {$ref: '#/components/parameters/limit'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/inventory/{warehouse}/{sku}:
+    put:
+      summary: Update stock with its current version
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/warehouse'}, {$ref: '#/components/parameters/sku'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {onHand: {type: integer}, version: {type: integer}}
+      responses:
+        '204': {$ref: '#/components/responses/Committed'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/retail/suppliers:
+    get:
+      summary: Simulated suppliers
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/purchases:
+    get:
+      summary: Simulated procurement orders
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/warehouseQuery'}, {$ref: '#/components/parameters/after'}, {$ref: '#/components/parameters/limit'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/cache:
+    get:
+      summary: Cache hits misses and failures
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/admin/accounts:
+    get:
+      summary: List accounts with username cursor
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/afterUser'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/admin/accounts/{username}:
+    put:
+      summary: Provision or update tenant account
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/username'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {department: {type: string}, role: {type: string}, active: {type: boolean}, warehouse: {type: integer}, password: {type: string}}
+      responses:
+        '204': {$ref: '#/components/responses/Committed'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/retail/admin/departments:
+    get:
+      summary: Tenant departments
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/retail/admin/departments/{code}:
+    put:
+      summary: Create or update department
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/code'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {name: {type: string}}
+      responses:
+        '204': {$ref: '#/components/responses/Committed'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/retail/admin/knowledge/{baseId}/roles:
+    put:
+      summary: Replace the knowledge base role grants
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/baseId'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {roles: {type: array, items: {type: string}}}
+      responses:
+        '204': {$ref: '#/components/responses/Committed'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/retail/admin/audit:
+    get:
+      summary: Audit records with ID cursor
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/after'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/knowledge-bases:
+    get:
+      summary: List readable knowledge bases
+      parameters: [{$ref: '#/components/parameters/header'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/search:
+    get:
+      summary: Retrieve authorized knowledge evidence
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/query'}, {$ref: '#/components/parameters/knowledgeBaseId'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+  /api/ask:
+    get:
+      summary: Ask an optionally configured model
+      parameters: [{$ref: '#/components/parameters/header'}, {$ref: '#/components/parameters/question'}, {$ref: '#/components/parameters/knowledgeBaseId'}, {$ref: '#/components/parameters/mode'}]
+      responses:
+        '200': {$ref: '#/components/responses/Result'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Denied'}
+components:
+  securitySchemes:
+    basicAuth: {type: http, scheme: basic}
+  parameters:
+    header: {name: X-ERP-Request, in: header, required: true, schema: {type: string, enum: ['1']}}
+    sku: {name: sku, in: path, required: true, schema: {type: string}}
+    id: {name: id, in: path, required: true, schema: {type: integer}}
+    warehouse: {name: warehouse, in: path, required: true, schema: {type: integer}}
+    warehouseQuery: {name: warehouse, in: query, required: true, schema: {type: integer}}
+    skuQuery: {name: sku, in: query, required: false, schema: {type: string}}
+    username: {name: username, in: path, required: true, schema: {type: string}}
+    code: {name: code, in: path, required: true, schema: {type: string}}
+    baseId: {name: baseId, in: path, required: true, schema: {type: string}}
+    from: {name: from, in: query, required: true, schema: {type: string, format: date}}
+    until: {name: until, in: query, required: true, schema: {type: string, format: date}}
+    country: {name: country, in: query, required: false, schema: {type: string}}
+    cursorDate: {name: cursorDate, in: query, required: false, schema: {type: string}}
+    cursorId: {name: cursorId, in: query, required: false, schema: {type: integer}}
+    after: {name: after, in: query, required: false, schema: {type: integer}}
+    afterUser: {name: after, in: query, required: false, schema: {type: string}}
+    low: {name: low, in: query, required: false, schema: {type: boolean}}
+    limit: {name: limit, in: query, required: false, schema: {type: integer, minimum: 1, maximum: 100}}
+    question: {name: question, in: query, required: true, schema: {type: string}}
+    query: {name: query, in: query, required: true, schema: {type: string}}
+    knowledgeBaseId: {name: knowledgeBaseId, in: query, required: false, schema: {type: string}}
+    mode: {name: mode, in: query, required: false, schema: {type: string, enum: [auto, data, knowledge]}}
+  responses:
+    Result: {description: JSON result, content: {application/json: {schema: {}}}}
+    Committed: {description: The write committed}
+    Invalid: {description: Missing parameters or values outside the accepted bounds}
+    Unauthenticated: {description: Valid credentials are required}
+    Denied: {description: Insufficient role or data scope}
+    Conflict: {description: Stale version or conflicting account}

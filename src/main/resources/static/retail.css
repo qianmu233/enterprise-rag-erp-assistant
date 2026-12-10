@@ -1,0 +1,27 @@
+:root { color-scheme: light; font-family: "Microsoft YaHei", system-ui, sans-serif; color: #192a37; background: #edf2f3; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main { max-width: 1200px; padding: 24px; margin: auto; }
+header, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { padding: 12px 0 22px; }
+.brand { color: #163b41; font-size: 24px; font-weight: 700; text-decoration: none; }
+p { line-height: 1.55; margin: 8px 0; }
+h1, h2 { margin: 0 0 16px; font-size: 22px; }
+.card { border: 1px solid #d9e3e5; background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; min-width: 0; }
+#signin { max-width: 420px; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.metrics div { background: #eff5f3; border-radius: 8px; padding: 12px; }
+dt { font-size: 14px; }
+dd { margin: 6px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 23px; }
+label { display: grid; gap: 6px; margin-bottom: 12px; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; background: #fff; border: 1px solid #a8b9bb; border-radius: 6px; padding: 8px 10px; color: inherit; }
+button { border: 0; color: white; background: #126052; border-radius: 6px; padding: 9px 14px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+.actions { justify-content: flex-start; }
+output { display: block; margin-top: 15px; overflow: auto; line-height: 1.5; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: normal; }
+th, td { padding: 8px; border-bottom: 1px solid #e0e7e8; text-align: left; }
+li { margin-bottom: 10px; line-height: 1.55; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .columns { grid-template-columns: 1fr; gap: 0; } main { padding: 15px; } }

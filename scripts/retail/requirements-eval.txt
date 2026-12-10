@@ -1,0 +1,7 @@
+-r requirements.txt
+jieba==0.42.1
+numpy==2.5.5
+onnxruntime==1.32.0
+psycopg[binary]==3.3.9
+pypdf==6.21.2
+tokenizers==0.22.1

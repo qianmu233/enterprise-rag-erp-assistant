@@ -52,8 +52,9 @@ public class DataSourceConfig {
 	 * ERP 数据源（MySQL），连接 ERP 业务数据库。
 	 */
 	@Bean
-	public DataSource erpDataSource() {
-		return erpDataSourceProperties().initializeDataSourceBuilder().build();
+	@ConfigurationProperties("spring.datasource.erp.hikari")
+	public com.zaxxer.hikari.HikariDataSource erpDataSource() {
+		return erpDataSourceProperties().initializeDataSourceBuilder().type(com.zaxxer.hikari.HikariDataSource.class).build();
 	}
 
 	/**
